@@ -1,4 +1,4 @@
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -7,6 +7,39 @@ interface SnowParticlesProps {
   areaSize?: [number, number, number];
   speed?: number;
   cameraZ?: number;
+}
+
+// Generate a smooth circular particle texture to replace the default square point appearance
+function createCircleTexture(): THREE.Texture {
+  if (typeof document === 'undefined') {
+    return new THREE.Texture();
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return new THREE.Texture();
+
+  const center = 64;
+  const radius = 60;
+
+  const gradient = ctx.createRadialGradient(center, center, 0, center, center, radius);
+  gradient.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+  gradient.addColorStop(0.65, 'rgba(255, 255, 255, 1.0)');
+  gradient.addColorStop(0.85, 'rgba(255, 255, 255, 0.7)');
+  gradient.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.arc(center, center, radius, 0, Math.PI * 2);
+  ctx.fill();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.needsUpdate = true;
+  return texture;
 }
 
 // Check if coordinates lie within the moon sphere or its camera sightline corridor
@@ -38,6 +71,13 @@ export function SnowParticles({
   speed = 1.2,
 }: SnowParticlesProps) {
   const pointsRef = useRef<THREE.Points>(null);
+  const circleTexture = useMemo(() => createCircleTexture(), []);
+
+  useEffect(() => {
+    return () => {
+      circleTexture.dispose();
+    };
+  }, [circleTexture]);
 
   const [positions, velocities] = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -115,6 +155,7 @@ export function SnowParticles({
         opacity={0.8}
         blending={THREE.AdditiveBlending}
         depthWrite={false}
+        map={circleTexture}
       />
     </points>
   );
