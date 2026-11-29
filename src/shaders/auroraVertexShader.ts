@@ -1,0 +1,47 @@
+export const auroraVertexShader = `
+  varying vec2 vUv;
+  varying vec3 vPosition;
+  varying vec3 vNormal;
+  
+  uniform float uTime;
+  uniform float uSpeed;
+  uniform float uWaveAmplitude;
+  uniform float uFrequency;
+
+  // Simple noise function for vertex displacement
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+
+  void main() {
+    vUv = uv;
+    vNormal = normal;
+
+    vec3 pos = position;
+
+    // Create undulating fluid curtain movement
+    float time = uTime * uSpeed * 0.3;
+    float wave1 = sin(pos.x * uFrequency + time * 1.5) * cos(pos.z * 0.5 + time * 0.8);
+    float wave2 = sin(pos.x * 0.8 - time * 0.7) * sin(pos.y * 0.4 + time * 1.2);
+    float n = noise(vec2(pos.x * 0.1 + time * 0.2, pos.z * 0.1));
+
+    // Curtains sway more at the top (uv.y)
+    float heightFactor = pow(uv.y, 1.3);
+    pos.z += (wave1 * 1.2 + wave2 * 0.8 + (n - 0.5) * 1.5) * uWaveAmplitude * heightFactor;
+    pos.x += sin(pos.y * 0.3 + time) * 0.5 * heightFactor;
+
+    vPosition = pos;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+  }
+`;

@@ -1,0 +1,54 @@
+/* Cinematic Typography Styling */
+.font-cinematic {
+  font-family: var(--font-serif);
+}
+
+.cinematic-glow-pink {
+  text-shadow: 0 0 20px rgba(244, 114, 182, 0.45), 0 0 45px rgba(236, 72, 153, 0.25);
+}
+
+.cinematic-glow-purple {
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.45), 0 0 45px rgba(139, 92, 246, 0.25);
+}
+
+.cinematic-glow-emerald {
+  text-shadow: 0 0 20px rgba(16, 185, 129, 0.45), 0 0 45px rgba(20, 184, 166, 0.25);
+}
+
+.cinematic-glow-crimson {
+  text-shadow: 0 0 20px rgba(244, 63, 94, 0.45), 0 0 45px rgba(251, 113, 133, 0.25);
+}
+
+.cinematic-glow-gold {
+  text-shadow: 0 0 20px rgba(245, 158, 11, 0.45), 0 0 45px rgba(217, 119, 6, 0.25);
+}
+
+.cinematic-subtle-glow {
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+.tracking-cinematic {
+  letter-spacing: 0.28em;
+}
+
+.tracking-cinematic-wide {
+  letter-spacing: 0.42em;
+}
+
+/* Movie credits blur-to-sharp animation */
+@keyframes blurReveal {
+  0% {
+    filter: blur(12px);
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    filter: blur(0px);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-blur-reveal {
+  animation: blurReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
