@@ -27,16 +27,12 @@ export function AboutSection({ progress }: AboutSectionProps) {
         {/* LEFT COLUMN: Narrative & Bio */}
         <div className="lg:col-span-7 flex flex-col space-y-4 sm:space-y-6 text-left">
           
-          {/* Chapter badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-950/80 border border-pink-500/30 text-xs text-pink-300 tracking-[0.25em] uppercase w-fit backdrop-blur-md shadow-lg">
-            <Sparkles size={12} className="text-pink-400" />
-            <span>Chapter I &bull; The Dreamer</span>
-          </div>
+          
 
           {/* Cinematic Quote */}
           <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/70 border border-pink-500/20 backdrop-blur-md shadow-xl">
             <blockquote className="font-serif italic text-xl sm:text-2xl md:text-3xl font-light text-pink-100/95 leading-relaxed cinematic-glow-pink border-l-2 border-pink-400/60 pl-4">
-              &ldquo;Somewhere between the stars I admired and the dreams I dared to chase, I discovered the path I was meant to create.&rdquo;
+              &ldquo;Hi, I am Shwetha Mohanraj.&rdquo;
             </blockquote>
           </div>
 
@@ -52,18 +48,7 @@ export function AboutSection({ progress }: AboutSectionProps) {
               &ldquo;I believe every idea has the potential to become something extraordinary when curiosity, creativity, and perseverance come together.&rdquo;
             </p>
           </div>
-
-          {/* Quick Pillars */}
-          <div className="grid grid-cols-2 gap-3 pt-1">
-            <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/80 border border-purple-500/20 text-xs text-slate-200 backdrop-blur-md">
-              <Terminal size={16} className="text-pink-400 shrink-0" />
-              <span>Full-Stack & Systems Dev</span>
-            </div>
-            <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/80 border border-pink-500/20 text-xs text-slate-200 backdrop-blur-md">
-              <Compass size={16} className="text-purple-400 shrink-0" />
-              <span>Continuous Exploration</span>
-            </div>
-          </div>
+          
         </div>
 
         {/* RIGHT COLUMN: Cinematic Profile Frame */}

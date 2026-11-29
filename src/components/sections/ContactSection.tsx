@@ -125,22 +125,7 @@ export function ContactSection({ progress }: ContactSectionProps) {
       </div>
 
       {/* FINAL CINEMATIC CLIMAX SEQUENCE */}
-      {isFinalCredits ? (
-        <div className="text-center pb-8 pointer-events-none animate-blur-reveal">
-          <p className="font-serif text-2xl sm:text-4xl text-amber-100 font-light tracking-[0.25em] uppercase cinematic-glow-gold mb-2">
-            The Story Continues.
-          </p>
-          <p className="text-xs sm:text-sm font-sans tracking-[0.45em] uppercase text-amber-300 font-medium">
-            Powered by Passion. Driven by Dreams.
-          </p>
-        </div>
-      ) : (
-        <div className="text-center pb-6 pointer-events-none">
-          <span className="text-[11px] text-amber-300/80 font-sans tracking-widest uppercase">
-            Approaching the golden sunrise &bull; Scroll to conclusion
-          </span>
-        </div>
-      )}
+      
     </div>
   );
 }

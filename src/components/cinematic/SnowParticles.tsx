@@ -9,6 +9,29 @@ interface SnowParticlesProps {
   cameraZ?: number;
 }
 
+// Check if coordinates lie within the moon sphere or its camera sightline corridor
+function isInsideMoonOrViewCone(x: number, y: number, z: number): boolean {
+  // 1. Direct 3D intersection with moon sphere at [0, 18, -35] (radius 5.8)
+  const dx = x;
+  const dy = y - 18;
+  const dz = z - (-35);
+  if (dx * dx + dy * dy + dz * dz < 6.5 * 6.5) {
+    return true;
+  }
+
+  // 2. Line of sight corridor from camera flight path to the moon
+  if (z > -35 && z < 10) {
+    const t = (z - (-35)) / 45; // 0 at moon (z=-35), 1 at z=10
+    const coneCenterY = 18 * (1 - t) + 7.5 * t;
+    const coneRadius = 6.2 * (1 - t * 0.35);
+    if (x * x + (y - coneCenterY) * (y - coneCenterY) < coneRadius * coneRadius) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 export function SnowParticles({
   count = 2000,
   areaSize = [80, 50, 120],
@@ -21,9 +44,19 @@ export function SnowParticles({
     const vel = new Float32Array(count * 3);
 
     for (let i = 0; i < count; i++) {
-      pos[i * 3 + 0] = (Math.random() - 0.5) * areaSize[0];
-      pos[i * 3 + 1] = Math.random() * areaSize[1] - 5;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * areaSize[2] - 25;
+      let x = (Math.random() - 0.5) * areaSize[0];
+      let y = Math.random() * areaSize[1] - 5;
+      let z = (Math.random() - 0.5) * areaSize[2] - 25;
+
+      while (isInsideMoonOrViewCone(x, y, z)) {
+        x = (Math.random() - 0.5) * areaSize[0];
+        y = Math.random() * areaSize[1] - 5;
+        z = (Math.random() - 0.5) * areaSize[2] - 25;
+      }
+
+      pos[i * 3 + 0] = x;
+      pos[i * 3 + 1] = y;
+      pos[i * 3 + 2] = z;
 
       vel[i * 3 + 0] = (Math.random() - 0.5) * 0.4;
       vel[i * 3 + 1] = -(Math.random() * 0.8 + 0.6) * speed;
@@ -46,9 +79,22 @@ export function SnowParticles({
 
       // Wrap around bounds so snowfall is infinite
       if (array[i * 3 + 1] < -6) {
-        array[i * 3 + 1] = areaSize[1] - 5;
-        array[i * 3 + 0] = (Math.random() - 0.5) * areaSize[0];
-        array[i * 3 + 2] = (Math.random() - 0.5) * areaSize[2] - 25;
+        let x = (Math.random() - 0.5) * areaSize[0];
+        const y = areaSize[1] - 5;
+        let z = (Math.random() - 0.5) * areaSize[2] - 25;
+
+        while (isInsideMoonOrViewCone(x, y, z)) {
+          x = (Math.random() - 0.5) * areaSize[0];
+          z = (Math.random() - 0.5) * areaSize[2] - 25;
+        }
+
+        array[i * 3 + 0] = x;
+        array[i * 3 + 1] = y;
+        array[i * 3 + 2] = z;
+      } else if (isInsideMoonOrViewCone(array[i * 3 + 0], array[i * 3 + 1], array[i * 3 + 2])) {
+        // Gently divert particle outside the moon's visible silhouette
+        const sign = array[i * 3 + 0] >= 0 ? 1 : -1;
+        array[i * 3 + 0] += sign * 6.5;
       }
     }
     posAttr.needsUpdate = true;

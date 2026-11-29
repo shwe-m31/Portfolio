@@ -187,11 +187,6 @@ export function AchievementsSection({ progress }: AchievementsSectionProps) {
       </div>
 
       {/* Bottom Hint */}
-      <div className="text-center pb-4 pointer-events-none">
-        <span className="text-[11px] text-rose-300/80 font-sans tracking-widest uppercase">
-          Drone journeying toward the sunrise &bull; Scroll to enter Chapter V
-        </span>
-      </div>
     </div>
   );
 }

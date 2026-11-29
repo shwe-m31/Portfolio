@@ -36,7 +36,7 @@
 
 5. **Chapter III — Worlds I Have Built** *(Emerald Green Aurora Borealis)*
    - Futuristic dark teal atmosphere and waving emerald light curtains over the lake.
-   - 3D Holographic displays and detailed project cards:
+   - Interactive project showcase and detailed project cards:
      - **Smart Enterprise Management System**: 3 role-specific dashboards, 10+ operational modules, 4 AI analytic capabilities.
      - **Automated Production Data Display System**: Real-time manufacturing telemetry, 2 product lines, 4 mattress sizes, Controller-Service-Repository architecture, automated scheduled simulation.
      - **Leave and Attendance Management System**: 2 role-based workflows, 5+ modules, SQL-based CRUD operations, 4 processing features.

@@ -9,16 +9,11 @@ interface MoonProps {
 
 export function Moon({ position = [0, 18, -35], radius = 6 }: MoonProps) {
   const moonRef = useRef<THREE.Mesh>(null);
-  const haloRef = useRef<THREE.Mesh>(null);
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
     if (moonRef.current) {
       moonRef.current.rotation.y = t * 0.02;
-    }
-    if (haloRef.current) {
-      const pulse = 1 + Math.sin(t * 0.8) * 0.03;
-      haloRef.current.scale.set(pulse, pulse, pulse);
     }
   });
 
@@ -33,19 +28,6 @@ export function Moon({ position = [0, 18, -35], radius = 6 }: MoonProps) {
           emissiveIntensity={0.45}
           roughness={0.9}
           metalness={0.05}
-        />
-      </mesh>
-
-      {/* Atmospheric Moonlight Halo */}
-      <mesh ref={haloRef}>
-        <planeGeometry args={[radius * 4.5, radius * 4.5]} />
-        <meshBasicMaterial
-          color="#c084fc"
-          transparent
-          opacity={0.18}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-          side={THREE.DoubleSide}
         />
       </mesh>
 

@@ -8,10 +8,8 @@ import { IceTerrain } from './IceTerrain';
 import { FrozenLake } from './FrozenLake';
 import { Moon } from './Moon';
 import { FloatingSkill } from './FloatingSkill';
-import { HolographicProject } from './HolographicProject';
 import { SunriseHorizon } from './SunriseHorizon';
 import { SKILL_CATEGORIES, SkillItem } from '../../data/skills';
-import { PROJECTS } from '../../data/projects';
 import { useResponsiveQuality } from '../../hooks/useResponsiveQuality';
 
 interface CinematicCanvasProps {
@@ -56,7 +54,6 @@ export function CinematicCanvas({
   const showMoon = progress >= 0.22 && progress <= 0.56;
   const showSkills3D = progress >= 0.35 && progress <= 0.53;
   const showLake = progress >= 0.44 && progress <= 0.80;
-  const showProjects3D = progress >= 0.54 && progress <= 0.78;
   const showSunrise = progress >= 0.84;
 
   return (
@@ -142,27 +139,6 @@ export function CinematicCanvas({
 
         {/* Chapter III Frozen Lake & Water Transition Zone */}
         {showLake && <FrozenLake />}
-
-        {/* Chapter III Holographic Project Pillars */}
-        {showProjects3D && (
-          <>
-            <HolographicProject
-              project={PROJECTS[0]}
-              position={[-6, 2, -62]}
-              isActive={progress >= 0.55 && progress < 0.63}
-            />
-            <HolographicProject
-              project={PROJECTS[1]}
-              position={[6, 2.5, -70]}
-              isActive={progress >= 0.63 && progress < 0.70}
-            />
-            <HolographicProject
-              project={PROJECTS[2]}
-              position={[-4, 3, -78]}
-              isActive={progress >= 0.70 && progress < 0.76}
-            />
-          </>
-        )}
 
         {/* Chapter V Sunrise Horizon */}
         {showSunrise && <SunriseHorizon progress={progress} />}
