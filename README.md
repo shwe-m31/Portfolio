@@ -19,7 +19,6 @@
 2. **Chapter I — The Dreamer** *(Pink & Magenta Aurora Borealis)*
    - Deep midnight blue sky, pink auroral curtains waving overhead with soft reflections on the snow.
    - Cinematic two-column narrative layout featuring the candidate's bio, tech pillars, and an elegant glowing profile frame.
-   - Approaching and flying through a rotating celestial glass portal.
 
 3. **Chapter II — The Constellation of Knowledge** *(Purple Celestial World)*
    - Massive luminous full moon casting atmospheric moonlight and crater shadows.

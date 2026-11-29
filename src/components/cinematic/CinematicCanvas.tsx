@@ -6,7 +6,6 @@ import { SnowParticles } from './SnowParticles';
 import { Stars } from './Stars';
 import { IceTerrain } from './IceTerrain';
 import { FrozenLake } from './FrozenLake';
-import { Portal } from './Portal';
 import { Moon } from './Moon';
 import { FloatingSkill } from './FloatingSkill';
 import { HolographicProject } from './HolographicProject';
@@ -54,9 +53,8 @@ export function CinematicCanvas({
   const aurora = getAuroraColors(progress);
 
   // Controlled chapter visibility flags to avoid visual clutter
-  const showPortal = progress <= 0.38;
   const showMoon = progress >= 0.22 && progress <= 0.56;
-  const showSkills3D = progress >= 0.31 && progress <= 0.53;
+  const showSkills3D = progress >= 0.35 && progress <= 0.53;
   const showLake = progress >= 0.44 && progress <= 0.80;
   const showProjects3D = progress >= 0.54 && progress <= 0.78;
   const showSunrise = progress >= 0.84;
@@ -116,9 +114,6 @@ export function CinematicCanvas({
 
         {/* Continuous Snow and Ice Terrain */}
         <IceTerrain />
-
-        {/* Glass Portal between Chapter I and Chapter II */}
-        {showPortal && <Portal position={[0, 6.5, -8]} scale={1.2} />}
 
         {/* Chapter II Celestial Full Moon */}
         {showMoon && <Moon position={[0, 18, -35]} radius={5.8} />}
