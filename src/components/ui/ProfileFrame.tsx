@@ -67,9 +67,6 @@ export function ProfileFrame({
         }
       }
     }
-
-    // CRITICAL: We DO NOT call e.preventDefault() so normal vertical scrolling
-    // and Lenis smooth scroll progression remain completely uninterrupted.
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
@@ -94,7 +91,6 @@ export function ProfileFrame({
       }, 350);
     }
 
-    // Reset touch tracking
     touchStartX.current = null;
     touchStartY.current = null;
     isHorizontalGesture.current = null;
@@ -131,30 +127,27 @@ export function ProfileFrame({
   // CLICK & KEYBOARD HANDLERS
   // --------------------------------------------------------------------------
   const handleClick = (e: React.MouseEvent) => {
-    // If just completed a touch/pointer swipe, prevent synthetic click from double-flipping
+    // If just completed a touch/pointer swipe or clicked on child button, prevent flip
     if (recentSwipeRef.current) return;
+    const target = e.target as HTMLElement;
+    if (target.closest('button')) return;
     handleFlip();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
-      // If pressing on a child interactive button (like Read More), let child handle it
-      if (
-        (e.target as HTMLElement).tagName === 'BUTTON' &&
-        (e.target as HTMLElement) !== e.currentTarget
-      ) {
-        return;
-      }
+      const target = e.target as HTMLElement;
+      if (target.closest('button')) return;
       e.preventDefault();
       handleFlip();
     }
   };
 
   return (
-    <div className="relative group w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl mx-auto select-none">
+    <div className="relative group w-full max-w-[92vw] sm:max-w-[480px] md:max-w-[540px] lg:max-w-[580px] xl:max-w-[600px] aspect-auto sm:aspect-square max-h-[85vh] mx-auto select-none">
       {/* Outer soft ambient auroral glow */}
       <div
-        className="absolute -inset-2.5 rounded-2xl bg-gradient-to-tr from-pink-500/20 via-purple-500/15 to-transparent blur-xl opacity-75 group-hover:opacity-100 transition duration-700 pointer-events-none"
+        className="absolute -inset-2.5 sm:-inset-3 rounded-3xl bg-gradient-to-tr from-pink-500/25 via-purple-500/20 to-transparent blur-2xl opacity-75 group-hover:opacity-100 transition duration-700 pointer-events-none"
         aria-hidden="true"
       />
 
@@ -175,15 +168,15 @@ export function ProfileFrame({
             ? "Back face: Shwetha M's profile photograph. Swipe horizontally, click, or press Enter to return to biography."
             : "Front face: Shwetha M's biography description. Swipe horizontally, click, or press Enter to view profile photograph."
         }
-        className="relative w-full rounded-2xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition-transform duration-300"
+        className="relative w-full h-full aspect-auto sm:aspect-square rounded-3xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition-transform duration-300"
         style={{
           perspective: '1200px',
-          touchAction: 'pan-y', // Guarantees native vertical scrolling is never blocked by browser
+          touchAction: 'pan-y',
         }}
       >
         {/* Flippable Card Core */}
         <div
-          className={`relative w-full rounded-2xl ${
+          className={`relative w-full h-full aspect-auto sm:aspect-square rounded-3xl ${
             effectiveReducedMotion
               ? 'transition-opacity duration-300 ease-in-out'
               : 'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]'
@@ -198,10 +191,12 @@ export function ProfileFrame({
           }}
         >
           {/* ==============================================================
-              FRONT FACE: Complete Existing About Description
+              FRONT FACE: Complete Biography Description
+              - Square 1:1 on desktop/tablet (sm+)
+              - Flexible vertical rectangle with Read More on mobile (<sm)
              ============================================================== */}
           <div
-            className={`relative w-full rounded-2xl overflow-hidden p-[1px] bg-gradient-to-b from-pink-300/40 via-purple-400/25 to-pink-500/35 backdrop-blur-md shadow-2xl ${
+            className={`relative w-full h-full aspect-auto sm:aspect-square rounded-3xl overflow-hidden p-[1px] bg-gradient-to-b from-pink-300/40 via-purple-400/25 to-pink-500/35 backdrop-blur-md shadow-2xl ${
               effectiveReducedMotion && isFlipped
                 ? 'opacity-0 pointer-events-none'
                 : 'opacity-100 pointer-events-auto'
@@ -212,12 +207,12 @@ export function ProfileFrame({
               transform: effectiveReducedMotion ? 'none' : 'rotateY(0deg) translateZ(1px)',
             }}
           >
-            <div className="relative w-full rounded-[15px] overflow-hidden bg-gradient-to-b from-slate-950/90 via-purple-950/45 to-slate-950/95 p-4 sm:p-6 md:p-7 flex flex-col justify-between text-left">
+            <div className="relative w-full h-full rounded-[23px] overflow-hidden bg-gradient-to-b from-slate-950/92 via-purple-950/45 to-slate-950/95 p-4 xs:p-5 sm:p-7 md:p-8 lg:p-9 flex flex-col justify-between text-left gap-3 sm:gap-4">
               
               {/* Top Header Bar: Developer Monogram Emblem & Role */}
-              <div className="flex items-center justify-between gap-3 mb-2 sm:mb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center p-0.5 bg-gradient-to-tr from-pink-500/40 via-purple-400/30 to-violet-600/40 border border-pink-300/30 shadow-[0_0_15px_rgba(244,114,182,0.25)]">
+              <div className="flex items-center justify-between gap-3 shrink-0">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center p-0.5 bg-gradient-to-tr from-pink-500/40 via-purple-400/30 to-violet-600/40 border border-pink-300/30 shadow-[0_0_15px_rgba(244,114,182,0.25)]">
                     <div className="w-full h-full rounded-full bg-slate-950/90 flex items-center justify-center">
                       <span className="font-serif text-xs sm:text-sm font-light tracking-wider bg-gradient-to-b from-pink-200 via-purple-200 to-violet-300 bg-clip-text text-transparent">
                         SM
@@ -228,45 +223,49 @@ export function ProfileFrame({
                     </div>
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-serif text-sm sm:text-base font-light text-pink-100 tracking-wide cinematic-glow-pink leading-tight">
+                    <span className="font-serif text-sm sm:text-lg font-bold text-[#3B123F] tracking-wide cinematic-glow-pink leading-tight">
                       Shwetha M
                     </span>
-                    <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-pink-300/80 font-sans">
+                    <span className="text-[9px] sm:text-[11px] uppercase tracking-widest text-[#4A1648] font-bold">
                       Full-Stack &amp; Systems Developer
                     </span>
                   </div>
                 </div>
 
-                <div className="hidden xs:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/25 text-[10px] sm:text-xs text-pink-200/90 font-mono tracking-wide">
-                  <span className="w-1.5 h-1.5 rounded-full bg-pink-400 animate-ping" />
-                  <span>BIT &bull; CGPA: 8.29</span>
-                </div>
+                
               </div>
 
               {/* Introductory Cinematic Quote */}
-              <div className="p-3 sm:p-3.5 rounded-xl bg-slate-950/70 border border-pink-500/20 backdrop-blur-md shadow-md mb-2.5 sm:mb-3.5">
-                <blockquote className="font-serif italic text-base sm:text-xl md:text-2xl font-light text-pink-100/95 leading-snug cinematic-glow-pink border-l-2 border-pink-400/60 pl-3">
+              <div className="p-2.5 xs:p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-950/70 border border-pink-500/20 backdrop-blur-md shadow-md shrink-0">
+                <blockquote className="font-serif italic text-sm xs:text-base sm:text-xl md:text-2xl font-light text-pink-100/95 leading-snug cinematic-glow-pink border-l-2 border-pink-400/60 pl-3">
                   &ldquo;Hi, I am Shwetha Mohanraj.&rdquo;
                 </blockquote>
               </div>
 
               {/* Biography Details */}
-              <div className="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed font-sans">
-                {/* Paragraph 1: Always visible */}
+              <div className="space-y-2.5 sm:space-y-3 text-[11.5px] xs:text-xs sm:text-sm md:text-[14.5px] text-slate-200 leading-relaxed font-sans overflow-hidden">
                 <p>
                   I am an IT undergraduate at <span className="text-pink-300 font-medium">Bannari Amman Institute of Technology</span> (CGPA: 8.29), passionate about engineering meaningful web applications and transforming ambitious ideas into functional digital realities.
                 </p>
 
-                {/* Paragraph 2 & Inspirational Quote: Visible always on >= sm, or when expanded on mobile */}
-                <div
-                  className={`${
-                    isExpanded ? 'block' : 'hidden sm:block'
-                  } space-y-2 sm:space-y-2.5 transition-all duration-300`}
-                >
+                {/* Paragraph 2 and tags: Always visible on sm+, expandable via Read More on mobile */}
+                <div className={`${isExpanded ? 'block' : 'hidden sm:block'} space-y-2 sm:space-y-2.5 transition-all duration-300`}>
                   <p>
                     My journey revolves around <span className="text-purple-300 font-medium">Java, full-stack web development, software engineering, and algorithmic problem-solving</span>. I thrive on deconstructing complex distributed architectures, creating reliable backend services with Spring Boot, and continuously mastering new horizons.
                   </p>
-                  
+
+                  {/* Core Focus Tags */}
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+                    <span className="px-2.5 py-0.5 sm:py-1 rounded-lg bg-pink-950/40 border border-pink-500/20 text-[9px] sm:text-xs text-pink-200 font-mono">
+                      Java &bull; Spring Boot
+                    </span>
+                    <span className="px-2.5 py-0.5 sm:py-1 rounded-lg bg-purple-950/40 border border-purple-500/20 text-[9px] sm:text-xs text-purple-200 font-mono">
+                      Full-Stack &bull; React
+                    </span>
+                    <span className="px-2.5 py-0.5 sm:py-1 rounded-lg bg-indigo-950/40 border border-indigo-500/20 text-[9px] sm:text-xs text-indigo-200 font-mono">
+                      Data Structures &bull; SQL
+                    </span>
+                  </div>
                 </div>
 
                 {/* Mobile Read More / Read Less Toggle */}
@@ -275,32 +274,32 @@ export function ProfileFrame({
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      setIsExpanded(!isExpanded);
+                      setIsExpanded((prev) => !prev);
                     }}
                     aria-expanded={isExpanded}
                     aria-label={isExpanded ? "Show less biography" : "Read full biography"}
-                    className="inline-flex items-center gap-1 text-[11px] font-mono tracking-wider text-pink-300 hover:text-pink-100 transition-colors py-1 focus:outline-none focus-visible:underline"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-[11px] font-sans font-medium text-pink-200 tracking-wide transition cursor-pointer"
                   >
                     <span>{isExpanded ? 'Read Less' : 'Read More'}</span>
-                    {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                    {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
                   </button>
                 </div>
               </div>
 
               {/* Bottom Footer: Reflection Line & Flip Hint */}
-              <div className="w-full flex flex-col gap-2 mt-3 sm:mt-4">
+              <div className="w-full flex flex-col gap-2 shrink-0 pt-1">
                 <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-pink-400/30 to-transparent" />
-                <div className="flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-widest text-pink-300/60 font-mono">
-                  <span className="truncate max-w-[150px] xs:max-w-none">
-                    BIT
+                <div className="flex items-center justify-between text-[10px] sm:text-xs uppercase tracking-widest text-pink-300/70 font-mono">
+                  <span className="truncate max-w-[160px] xs:max-w-none">
+                    Bannari Amman Institute of Technology
                   </span>
-                  <div className="inline-flex items-center gap-1.5 text-pink-300/80 group-hover:text-pink-100 transition-colors">
+                  <div className="inline-flex items-center gap-1.5 text-pink-300/90 group-hover:text-pink-100 transition-colors">
                     <RotateCw
-                      size={11}
+                      size={12}
                       className="text-pink-400/90 transition-transform duration-500 group-hover:rotate-180"
                     />
-                    <span className="hidden xs:inline">Swipe or tap to view photo</span>
-                    <span className="xs:hidden">Tap photo</span>
+                    <span className="hidden xs:inline">Tap to view photo</span>
+                    <span className="xs:hidden">Tap for photo</span>
                   </div>
                 </div>
               </div>
@@ -314,10 +313,10 @@ export function ProfileFrame({
           </div>
 
           {/* ==============================================================
-              BACK FACE: Full-Cover Personal Photograph (Edge-to-Edge)
+              BACK FACE: Full-Cover Personal Photograph
              ============================================================== */}
           <div
-            className={`absolute inset-0 w-full h-full rounded-2xl overflow-hidden p-[1px] bg-gradient-to-b from-pink-300/40 via-purple-400/25 to-pink-500/35 backdrop-blur-md shadow-2xl ${
+            className={`absolute inset-0 w-full h-full aspect-auto sm:aspect-square rounded-3xl overflow-hidden p-[1px] bg-gradient-to-b from-pink-300/40 via-purple-400/25 to-pink-500/35 backdrop-blur-md shadow-2xl ${
               effectiveReducedMotion && !isFlipped
                 ? 'opacity-0 pointer-events-none'
                 : 'opacity-100 pointer-events-auto'
@@ -328,22 +327,22 @@ export function ProfileFrame({
               transform: effectiveReducedMotion ? 'none' : 'rotateY(180deg) translateZ(1px)',
             }}
           >
-            <div className="relative w-full h-full rounded-[15px] overflow-hidden bg-slate-950">
+            <div className="relative w-full h-full rounded-[23px] overflow-hidden bg-slate-950">
               {!imageError ? (
                 <img
                   src={imageSrc}
                   alt="Shwetha M - Personal Profile Photograph"
-                  className="w-full h-full object-cover object-center rounded-[15px] block select-none pointer-events-none"
+                  className="w-full h-full object-cover object-center rounded-[23px] block select-none pointer-events-none min-h-[340px] sm:min-h-0"
                   onError={() => setImageError(true)}
                   loading="eager"
                 />
               ) : (
                 /* Fallback if photograph asset cannot be resolved */
-                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-slate-950/90 via-purple-950/45 to-slate-950/95">
-                  <Camera size={36} className="text-pink-400/80 mb-3" />
-                  <p className="text-sm font-serif text-pink-100 mb-1">Photograph Placeholder</p>
-                  <p className="text-[11px] font-mono text-pink-300/70">
-                    Place profile.jpg in public/assets/images/
+                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-slate-950/90 via-purple-950/45 to-slate-950/95 min-h-[340px] sm:min-h-0">
+                  <Camera size={42} className="text-pink-400/80 mb-3" />
+                  <p className="text-base font-serif text-pink-100 mb-1">Photograph Placeholder</p>
+                  <p className="text-xs font-mono text-pink-300/70">
+                    Place image.png in public/assets/images/
                   </p>
                 </div>
               )}

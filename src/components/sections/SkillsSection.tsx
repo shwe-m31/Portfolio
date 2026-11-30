@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { SKILL_CATEGORIES, SkillItem, SkillCategoryGroup } from '../../data/skills';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { SkillCard } from '../ui/SkillCard';
 import { SkillLogo } from '../ui/SkillLogos';
 
@@ -229,11 +229,24 @@ export function SkillsSection({
   return (
     <div
       style={{ opacity }}
-      className="fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center p-3 sm:p-4 md:p-6 transition-opacity duration-300"
+      className="fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center p-2.5 sm:p-4 md:p-6 transition-opacity duration-300"
     >
       {/* Unified container eliminating excessive vertical gap between filters and containers */}
-      <div className="w-full max-w-6xl flex flex-col items-center gap-3 sm:gap-4 md:gap-5 mt-12 sm:mt-10">
+      <div className="w-full max-w-6xl flex flex-col items-center gap-2 sm:gap-3 my-auto">
         
+        {/* ==============================================================
+            CHAPTER II HEADING (Matching reference hierarchy & styling)
+           ============================================================== */}
+        <div className="text-center pointer-events-auto space-y-1 sm:space-y-1.5">
+          <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.3em] text-purple-300/80">
+            <Sparkles size={12} className="text-purple-400" />
+            <span>The Constellation of Knowledge</span>
+          </div>
+          <h2 className="font-serif text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white font-light tracking-wide uppercase">
+            THE TECHNOLOGIES BEHIND THE VISION
+          </h2>
+        </div>
+
         {/* ==============================================================
             TOP HEADER: Category Filter Pills (Preserved)
            ============================================================== */}

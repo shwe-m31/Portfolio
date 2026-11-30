@@ -18,7 +18,7 @@ export function ProjectDisplay({ project, index }: ProjectDisplayProps) {
   }, [project.id]);
 
   return (
-    <div className="relative w-full max-w-5xl mx-auto glass-panel-subtle rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-9 border border-emerald-500/25 shadow-[0_0_50px_rgba(16,185,129,0.15)] pointer-events-auto">
+    <div className="relative w-full max-w-5xl mx-auto glass-panel-subtle rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 lg:p-7 border border-emerald-500/25 shadow-[0_0_50px_rgba(16,185,129,0.15)] pointer-events-auto">
       
       {/* ==============================================================
           1. DESKTOP & TABLET VIEW (screens >= md)

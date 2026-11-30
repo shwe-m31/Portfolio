@@ -49,9 +49,7 @@ export function ContactSection({ progress }: ContactSectionProps) {
         <div className="glass-panel-subtle bg-black/85 rounded-3xl p-6 sm:p-10 border border-white/20 text-center space-y-6 shadow-2xl backdrop-blur-md">
           
           <div>
-            <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-white font-light tracking-wide mb-2">
-              LET&rsquo;S CONNECT
-            </h3>
+            
             <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed max-w-xl mx-auto">
               I am always eager to explore new software engineering opportunities, collaborate on visionary projects, learn from mentors, and build innovative digital experiences.
             </p>

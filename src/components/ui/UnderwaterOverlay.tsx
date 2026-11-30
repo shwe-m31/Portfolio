@@ -40,10 +40,10 @@ export function UnderwaterOverlay({ progress }: UnderwaterOverlayProps) {
 
       <div className="relative text-center z-10 select-none">
         <span className="text-xs uppercase tracking-[0.4em] text-teal-200 font-sans font-light">
-          Traversing the Frozen Lake
+          THE STORY DOESN'T END HERE
         </span>
         <h4 className="font-serif italic text-xl sm:text-2xl text-white font-light mt-1">
-          Descending into the depths &bull; Rising into Emerald Horizons
+          The next chapter awaits &bull; endless stories left to write
         </h4>
       </div>
     </div>

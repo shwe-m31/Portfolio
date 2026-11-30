@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { PROJECTS } from '../../data/projects';
 import { ProjectDisplay } from '../ui/ProjectDisplay';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 
 interface ProjectsSectionProps {
   progress: number;
@@ -108,12 +108,23 @@ export function ProjectsSection({ progress }: ProjectsSectionProps) {
   return (
     <div
       style={{ opacity }}
-      className="fixed inset-0 pointer-events-none z-10 flex flex-col justify-between p-3 sm:p-6 md:p-8 lg:p-12 transition-opacity duration-300"
+      className="fixed inset-0 pointer-events-none z-10 flex flex-col justify-between p-2.5 sm:p-4 md:p-6 lg:p-8 transition-opacity duration-300"
     >
-      {/* Top Header: Title & Project Selector Tabs */}
-      <div className="max-w-4xl mx-auto text-center pointer-events-auto mt-12 sm:mt-8">
+      {/* Top Header: Chapter Heading & Project Selector Tabs */}
+      <div className="max-w-4xl mx-auto text-center pointer-events-auto mt-4 sm:mt-5 md:mt-6 space-y-1.5 sm:space-y-2">
+        {/* Chapter III Heading (Matching reference hierarchy & styling) */}
+        <div className="space-y-1 sm:space-y-1.5">
+          <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.3em] text-emerald-300/80">
+            <Sparkles size={12} className="text-emerald-400" />
+            <span>Worlds I Have Built</span>
+          </div>
+          <h2 className="font-serif text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white font-light tracking-wide uppercase">
+            FROM THOUGHTS TO CREATIONS
+          </h2>
+        </div>
+
         {/* Project Selector Tabs (SMART, AUTOMATED, LEAVE) */}
-        <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+        <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-0.5">
           {PROJECTS.map((proj, pIdx) => (
             <button
               key={proj.id}

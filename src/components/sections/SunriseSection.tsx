@@ -1,4 +1,5 @@
-import { Sun, Sparkles, Compass, Rocket, ArrowDown } from 'lucide-react';
+import { Sparkles, GraduationCap, Calendar, ArrowDown } from 'lucide-react';
+import { EDUCATION_LIST } from '../../data/education';
 
 interface SunriseSectionProps {
   progress: number;
@@ -19,83 +20,87 @@ export function SunriseSection({ progress }: SunriseSectionProps) {
   return (
     <div
       style={{ opacity }}
-      className="fixed inset-0 pointer-events-none z-10 flex flex-col justify-between p-4 sm:p-8 md:p-12 transition-opacity duration-300"
+      className="fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center p-3 sm:p-5 md:p-6 transition-opacity duration-300"
     >
-      {/* Top Header: Title & Quote */}
-      <div className="max-w-4xl mx-auto text-center pointer-events-auto mt-14 sm:mt-8">
-        <div className="inline-block p-4 sm:p-5 rounded-3xl bg-slate-950/80 border border-amber-500/25 backdrop-blur-md shadow-2xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-xs text-amber-300 tracking-[0.25em] uppercase mb-2">
-            <Sun size={13} className="text-amber-400 animate-spin-slow" />
-            <span>Chapter V &bull; The Next Chapter Begins</span>
-          </div>
-
+      {/* Main Narrative & Education Card with Internal Vertical Scrolling */}
+      <div className="my-auto max-w-4xl w-full max-h-[82vh] sm:max-h-[86vh] pointer-events-auto flex flex-col">
+        <div className="glass-panel-subtle bg-slate-950/85 rounded-3xl border border-amber-500/30 text-center shadow-[0_0_50px_rgba(245,158,11,0.15)] backdrop-blur-md flex flex-col max-h-full overflow-hidden">
           
-        </div>
-      </div>
-
-      {/* Main Narrative Climax Card */}
-      <div className="my-auto max-w-4xl mx-auto w-full pointer-events-auto">
-        <div className="glass-panel-subtle bg-slate-950/85 rounded-3xl p-6 sm:p-10 border border-amber-500/30 text-center space-y-6 shadow-[0_0_50px_rgba(245,158,11,0.15)] backdrop-blur-md">
-          
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.3em] text-amber-300/80">
+          {/* Header Bar */}
+          <div className="p-4 sm:p-6 pb-2.5 sm:pb-3.5 border-b border-amber-500/15 shrink-0 space-y-1 sm:space-y-1.5">
+            <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.3em] text-amber-300/80">
               <Sparkles size={12} className="text-amber-400" />
               <span>The Journey Reflections</span>
             </div>
-            <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-white font-light tracking-wide">
-              THE STORY CONTINUES
+            <h3 className="font-serif text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white font-light tracking-wide uppercase">
+              WHERE THE STORY BEGINS
             </h3>
-            
           </div>
 
-          {/* Core Journey Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-2 text-left">
-            <div className="p-4 rounded-2xl bg-amber-950/20 border border-amber-500/20 backdrop-blur-sm space-y-2">
-              <div className="w-8 h-8 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-300 border border-amber-500/30">
-                <Compass size={16} />
-              </div>
-              <h4 className="font-serif text-base text-amber-100 font-medium">
-                Endless Curiosity
-              </h4>
-              <p className="text-xs text-slate-300 font-sans leading-relaxed">
-                Driven by an insatiable eagerness to explore emerging technologies, deepen algorithmic mastery, and embrace complex challenges.
-              </p>
+          {/* Internally Scrollable Education & Reflections Content Area */}
+          <div
+            className="overflow-y-auto p-4 sm:p-6 md:p-7 space-y-4 sm:space-y-5 scroll-smooth overscroll-contain pr-2"
+            style={{
+              scrollbarWidth: 'thin',
+              scrollbarColor: 'rgba(245,158,11,0.35) rgba(15,23,42,0.6)',
+              WebkitOverflowScrolling: 'touch',
+              touchAction: 'pan-y',
+            }}
+          >
+            {/* Education Details from Resume */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4 text-left">
+              {EDUCATION_LIST.map((edu) => (
+                <div
+                  key={edu.id}
+                  className="p-4 sm:p-5 rounded-2xl bg-amber-950/20 border border-amber-500/25 backdrop-blur-sm flex flex-col justify-between space-y-3 hover:border-amber-400/50 transition-all duration-300 shadow-md"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="w-8 h-8 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-300 border border-amber-500/30">
+                        <GraduationCap size={16} />
+                      </div>
+                      <span className="text-[11px] sm:text-xs font-mono text-amber-300/80 flex items-center gap-1">
+                        <Calendar size={11} />
+                        {edu.period}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h4 className="font-serif text-base sm:text-lg text-white font-medium leading-snug">
+                        {edu.institution}
+                      </h4>
+                      <p className="text-xs text-amber-200/90 font-sans mt-0.5">
+                        {edu.degree}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-amber-500/15 flex items-center justify-between">
+                    <span className="text-[10px] uppercase font-sans text-slate-400 tracking-wider">
+                      {edu.scoreLabel}
+                    </span>
+                    <div className="inline-flex items-baseline gap-1 px-2.5 py-0.5 rounded-lg bg-amber-500/15 border border-amber-500/30">
+                      <span className="text-xs sm:text-sm font-serif font-bold text-amber-200">
+                        {edu.score}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            <div className="p-4 rounded-2xl bg-amber-950/20 border border-amber-500/20 backdrop-blur-sm space-y-2">
-              <div className="w-8 h-8 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-300 border border-amber-500/30">
-                <Sparkles size={16} />
-              </div>
-              <h4 className="font-serif text-base text-amber-100 font-medium">
-                Crafted with Purpose
-              </h4>
-              <p className="text-xs text-slate-300 font-sans leading-relaxed">
-                Engineering elegant, full-stack systems with architectural rigor, clean design principles, and tangible real-world value.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-amber-950/20 border border-amber-500/20 backdrop-blur-sm space-y-2">
-              <div className="w-8 h-8 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-300 border border-amber-500/30">
-                <Rocket size={16} />
-              </div>
-              <h4 className="font-serif text-base text-amber-100 font-medium">
-                Unbounded Horizons
-              </h4>
-              <p className="text-xs text-slate-300 font-sans leading-relaxed">
-                Ready to collaborate with visionary mentors and engineering teams to transform innovative concepts into impactful products.
-              </p>
+            <div className="pt-1 text-xs font-mono uppercase tracking-[0.25em] text-amber-300/70">
+              Driven by Passion &bull; Powered by Dreams
             </div>
           </div>
-
-            
         </div>
       </div>
 
       {/* Bottom Cinematic Transition Cue */}
-      <div className="text-center pointer-events-auto pb-4">
+      <div className="text-center pointer-events-auto pb-2 shrink-0">
         <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs text-amber-200/80 font-mono tracking-widest uppercase">
           <span>Scroll onward into the deep cosmos &bull; Chapter VI awaits</span>
-          <ArrowDown size={13} className="animate-bounce text-amber-400" />
+          <ArrowDown size={12} className="animate-bounce text-amber-400" />
         </div>
       </div>
     </div>

@@ -12,9 +12,9 @@ export const CHAPTERS: ChapterInfo[] = [
   { index: 0, id: 'intro', title: 'The Frozen Beginning', romanNumeral: 'PROLOGUE', themeColor: '#60a5fa' },
   { index: 1, id: 'about', title: 'The Dreamer', romanNumeral: 'CHAPTER I', themeColor: '#f472b6' },
   { index: 2, id: 'skills', title: 'The Constellation of Knowledge', romanNumeral: 'CHAPTER II', themeColor: '#a855f7' },
-  { index: 3, id: 'projects', title: 'Worlds I Have Built', romanNumeral: 'CHAPTER III', themeColor: '#10b981' },
-  { index: 4, id: 'achievements', title: 'Moments That Made Me', romanNumeral: 'CHAPTER IV', themeColor: '#f43f5e' },
-  { index: 5, id: 'sunrise', title: 'The Next Chapter Begins', romanNumeral: 'CHAPTER V', themeColor: '#f59e0b' },
+  { index: 3, id: 'projects', title: 'Worlds I have Built', romanNumeral: 'CHAPTER III', themeColor: '#10b981' },
+  { index: 4, id: 'achievements', title: 'Moments that Made Me', romanNumeral: 'CHAPTER IV', themeColor: '#f43f5e' },
+  { index: 5, id: 'sunrise', title: 'The Journey Reflections', romanNumeral: 'CHAPTER V', themeColor: '#f59e0b' },
   { index: 6, id: 'contact', title: 'Connect', romanNumeral: 'CHAPTER VI', themeColor: '#ffffff' },
 ];
 
