@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Sparkles, RotateCw, Camera } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Sparkles, RotateCw, Camera, ChevronDown, ChevronUp } from 'lucide-react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface ProfileFrameProps {
@@ -12,28 +12,149 @@ export function ProfileFrame({
   isReducedMotion: propReducedMotion,
 }: ProfileFrameProps) {
   const [isFlipped, setIsFlipped] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [imageError, setImageError] = useState(false);
 
   // Hook fallback if not passed directly from parent
   const { isReducedMotion: hookReducedMotion } = useReducedMotion();
   const effectiveReducedMotion = propReducedMotion ?? hookReducedMotion;
 
+  // Gesture tracking refs
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const touchStartTime = useRef<number>(0);
+  const isHorizontalGesture = useRef<boolean | null>(null);
+  const recentSwipeRef = useRef<boolean>(false);
+
+  // Pointer drag tracking for desktop
+  const pointerStartX = useRef<number | null>(null);
+  const pointerStartY = useRef<number | null>(null);
+
   const handleFlip = () => {
     setIsFlipped((prev) => !prev);
   };
 
+  // --------------------------------------------------------------------------
+  // TOUCH GESTURE HANDLERS (Mobile swipe without hijacking vertical scroll)
+  // --------------------------------------------------------------------------
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+    touchStartTime.current = Date.now();
+    isHorizontalGesture.current = null;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null) return;
+
+    const currentX = e.touches[0].clientX;
+    const currentY = e.touches[0].clientY;
+    const deltaX = currentX - touchStartX.current;
+    const deltaY = currentY - touchStartY.current;
+
+    // Detect direction as soon as a small displacement occurs
+    if (isHorizontalGesture.current === null) {
+      const absX = Math.abs(deltaX);
+      const absY = Math.abs(deltaY);
+      if (absX > 10 || absY > 10) {
+        if (absX > absY * 1.3) {
+          // Intentional horizontal movement
+          isHorizontalGesture.current = true;
+        } else {
+          // Primarily vertical movement: user is scrolling the page!
+          isHorizontalGesture.current = false;
+        }
+      }
+    }
+
+    // CRITICAL: We DO NOT call e.preventDefault() so normal vertical scrolling
+    // and Lenis smooth scroll progression remain completely uninterrupted.
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null) return;
+
+    const endX = e.changedTouches[0].clientX;
+    const deltaX = endX - touchStartX.current;
+    const timeElapsed = Date.now() - touchStartTime.current;
+
+    const SWIPE_THRESHOLD = 45; // Minimum horizontal distance in px
+
+    if (
+      isHorizontalGesture.current === true &&
+      Math.abs(deltaX) >= SWIPE_THRESHOLD &&
+      timeElapsed < 800
+    ) {
+      // Trigger horizontal flip
+      handleFlip();
+      recentSwipeRef.current = true;
+      setTimeout(() => {
+        recentSwipeRef.current = false;
+      }, 350);
+    }
+
+    // Reset touch tracking
+    touchStartX.current = null;
+    touchStartY.current = null;
+    isHorizontalGesture.current = null;
+  };
+
+  // --------------------------------------------------------------------------
+  // POINTER GESTURE HANDLERS (Desktop trackpad / mouse drag support)
+  // --------------------------------------------------------------------------
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
+    pointerStartX.current = e.clientX;
+    pointerStartY.current = e.clientY;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (pointerStartX.current === null || pointerStartY.current === null) return;
+    const deltaX = e.clientX - pointerStartX.current;
+    const deltaY = e.clientY - pointerStartY.current;
+
+    const SWIPE_THRESHOLD = 45;
+    if (Math.abs(deltaX) >= SWIPE_THRESHOLD && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+      handleFlip();
+      recentSwipeRef.current = true;
+      setTimeout(() => {
+        recentSwipeRef.current = false;
+      }, 350);
+    }
+
+    pointerStartX.current = null;
+    pointerStartY.current = null;
+  };
+
+  // --------------------------------------------------------------------------
+  // CLICK & KEYBOARD HANDLERS
+  // --------------------------------------------------------------------------
+  const handleClick = (e: React.MouseEvent) => {
+    // If just completed a touch/pointer swipe, prevent synthetic click from double-flipping
+    if (recentSwipeRef.current) return;
+    handleFlip();
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
+      // If pressing on a child interactive button (like Read More), let child handle it
+      if (
+        (e.target as HTMLElement).tagName === 'BUTTON' &&
+        (e.target as HTMLElement) !== e.currentTarget
+      ) {
+        return;
+      }
       e.preventDefault();
       handleFlip();
     }
   };
 
   return (
-    <div className="relative group w-full max-w-[280px] xs:max-w-[300px] sm:max-w-[340px] md:max-w-[360px] aspect-square mx-auto select-none">
-      {/* Outer ambient auroral glow aura */}
+    <div className="relative group w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl mx-auto select-none">
+      {/* Outer soft ambient auroral glow */}
       <div
-        className="absolute -inset-2.5 rounded-2xl bg-gradient-to-tr from-pink-500/25 via-purple-500/20 to-transparent blur-xl opacity-75 group-hover:opacity-100 transition duration-700 pointer-events-none"
+        className="absolute -inset-2.5 rounded-2xl bg-gradient-to-tr from-pink-500/20 via-purple-500/15 to-transparent blur-xl opacity-75 group-hover:opacity-100 transition duration-700 pointer-events-none"
         aria-hidden="true"
       />
 
@@ -41,20 +162,28 @@ export function ProfileFrame({
       <div
         role="button"
         tabIndex={0}
-        onClick={handleFlip}
+        onClick={handleClick}
         onKeyDown={handleKeyDown}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
         aria-pressed={isFlipped}
         aria-label={
           isFlipped
-            ? "Back face: Shwetha M's personal photograph. Click or press Enter to flip to developer details."
-            : "Front face: Shwetha M developer profile. Click or press Enter to flip to personal photograph."
+            ? "Back face: Shwetha M's profile photograph. Swipe horizontally, click, or press Enter to return to biography."
+            : "Front face: Shwetha M's biography description. Swipe horizontally, click, or press Enter to view profile photograph."
         }
-        className="relative w-full h-full block rounded-2xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition-transform duration-300 group-hover:scale-[1.015]"
-        style={{ perspective: '1200px' }}
+        className="relative w-full rounded-2xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition-transform duration-300"
+        style={{
+          perspective: '1200px',
+          touchAction: 'pan-y', // Guarantees native vertical scrolling is never blocked by browser
+        }}
       >
-        {/* Flippable 3D Card Core */}
+        {/* Flippable Card Core */}
         <div
-          className={`relative w-full h-full rounded-2xl ${
+          className={`relative w-full rounded-2xl ${
             effectiveReducedMotion
               ? 'transition-opacity duration-300 ease-in-out'
               : 'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]'
@@ -69,11 +198,13 @@ export function ProfileFrame({
           }}
         >
           {/* ==============================================================
-              FRONT FACE: Developer Profile Details
+              FRONT FACE: Complete Existing About Description
              ============================================================== */}
           <div
-            className={`absolute inset-0 w-full h-full rounded-2xl overflow-hidden p-[1px] bg-gradient-to-b from-pink-300/40 via-purple-400/25 to-pink-500/35 backdrop-blur-md shadow-2xl ${
-              effectiveReducedMotion && isFlipped ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
+            className={`relative w-full rounded-2xl overflow-hidden p-[1px] bg-gradient-to-b from-pink-300/40 via-purple-400/25 to-pink-500/35 backdrop-blur-md shadow-2xl ${
+              effectiveReducedMotion && isFlipped
+                ? 'opacity-0 pointer-events-none'
+                : 'opacity-100 pointer-events-auto'
             }`}
             style={{
               backfaceVisibility: 'hidden',
@@ -81,40 +212,96 @@ export function ProfileFrame({
               transform: effectiveReducedMotion ? 'none' : 'rotateY(0deg) translateZ(1px)',
             }}
           >
-            <div className="relative w-full h-full rounded-[15px] overflow-hidden bg-gradient-to-b from-slate-950/90 via-purple-950/45 to-slate-950/95 flex flex-col items-center justify-between p-5 sm:p-6 text-center">
+            <div className="relative w-full rounded-[15px] overflow-hidden bg-gradient-to-b from-slate-950/90 via-purple-950/45 to-slate-950/95 p-4 sm:p-6 md:p-7 flex flex-col justify-between text-left">
               
-              {/* Ethereal constellation emblem */}
-              <div className="relative w-16 h-16 xs:w-20 xs:h-20 sm:w-24 sm:h-24 mt-1 rounded-full flex items-center justify-center p-0.5 sm:p-1 bg-gradient-to-tr from-pink-500/40 via-purple-400/30 to-violet-600/40 border border-pink-300/30 shadow-[0_0_25px_rgba(244,114,182,0.3)]">
-                <div className="w-full h-full rounded-full bg-slate-950/90 flex items-center justify-center">
-                  <span className="font-serif text-xl xs:text-2xl sm:text-3xl font-light tracking-wider bg-gradient-to-b from-pink-200 via-purple-200 to-violet-300 bg-clip-text text-transparent">
-                    SM
-                  </span>
+              {/* Top Header Bar: Developer Monogram Emblem & Role */}
+              <div className="flex items-center justify-between gap-3 mb-2 sm:mb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center p-0.5 bg-gradient-to-tr from-pink-500/40 via-purple-400/30 to-violet-600/40 border border-pink-300/30 shadow-[0_0_15px_rgba(244,114,182,0.25)]">
+                    <div className="w-full h-full rounded-full bg-slate-950/90 flex items-center justify-center">
+                      <span className="font-serif text-xs sm:text-sm font-light tracking-wider bg-gradient-to-b from-pink-200 via-purple-200 to-violet-300 bg-clip-text text-transparent">
+                        SM
+                      </span>
+                    </div>
+                    <div className="absolute -top-1 -right-1 text-pink-300 animate-pulse">
+                      <Sparkles size={11} />
+                    </div>
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="font-serif text-sm sm:text-base font-light text-pink-100 tracking-wide cinematic-glow-pink leading-tight">
+                      Shwetha M
+                    </span>
+                    <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-pink-300/80 font-sans">
+                      Full-Stack &amp; Systems Developer
+                    </span>
+                  </div>
                 </div>
-                <div className="absolute -top-1 -right-1 text-pink-300 animate-pulse">
-                  <Sparkles size={16} />
-                </div>
-              </div>
 
-              {/* Developer identity details */}
-              <div className="flex flex-col items-center justify-center my-auto py-1">
-                <h3 className="font-serif text-xl xs:text-2xl sm:text-3xl font-light text-pink-100 tracking-wide mb-1 sm:mb-1.5 cinematic-glow-pink">
-                  Shwetha M
-                </h3>
-                <p className="text-[10px] xs:text-xs sm:text-xs uppercase tracking-widest text-pink-300/85 font-sans mb-2.5 sm:mb-3">
-                  Full-Stack &amp; Systems Developer
-                </p>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 sm:py-1.5 rounded-full bg-pink-500/10 border border-pink-500/25 text-[10px] xs:text-[11px] sm:text-xs text-pink-200/90 font-mono tracking-wider">
+                <div className="hidden xs:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/25 text-[10px] sm:text-xs text-pink-200/90 font-mono tracking-wide">
                   <span className="w-1.5 h-1.5 rounded-full bg-pink-400 animate-ping" />
-                  <span>Bannari Amman Institute of Technology</span>
+                  <span>BIT &bull; CGPA: 8.29</span>
                 </div>
               </div>
 
-              {/* Bottom footer: reflection line & intuitive flip prompt */}
-              <div className="w-full flex flex-col items-center gap-2">
-                <div className="w-4/5 h-[1px] bg-gradient-to-r from-transparent via-pink-400/30 to-transparent" />
-                <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-pink-300/60 group-hover:text-pink-200 transition-colors duration-300">
-                  <RotateCw size={11} className="text-pink-400/80 transition-transform duration-500 group-hover:rotate-180" />
-                  <span>Click to view photo</span>
+              {/* Introductory Cinematic Quote */}
+              <div className="p-3 sm:p-3.5 rounded-xl bg-slate-950/70 border border-pink-500/20 backdrop-blur-md shadow-md mb-2.5 sm:mb-3.5">
+                <blockquote className="font-serif italic text-base sm:text-xl md:text-2xl font-light text-pink-100/95 leading-snug cinematic-glow-pink border-l-2 border-pink-400/60 pl-3">
+                  &ldquo;Hi, I am Shwetha Mohanraj.&rdquo;
+                </blockquote>
+              </div>
+
+              {/* Biography Details */}
+              <div className="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed font-sans">
+                {/* Paragraph 1: Always visible */}
+                <p>
+                  I am an IT undergraduate at <span className="text-pink-300 font-medium">Bannari Amman Institute of Technology</span> (CGPA: 8.29), passionate about engineering meaningful web applications and transforming ambitious ideas into functional digital realities.
+                </p>
+
+                {/* Paragraph 2 & Inspirational Quote: Visible always on >= sm, or when expanded on mobile */}
+                <div
+                  className={`${
+                    isExpanded ? 'block' : 'hidden sm:block'
+                  } space-y-2 sm:space-y-2.5 transition-all duration-300`}
+                >
+                  <p>
+                    My journey revolves around <span className="text-purple-300 font-medium">Java, full-stack web development, software engineering, and algorithmic problem-solving</span>. I thrive on deconstructing complex distributed architectures, creating reliable backend services with Spring Boot, and continuously mastering new horizons.
+                  </p>
+                  
+                </div>
+
+                {/* Mobile Read More / Read Less Toggle */}
+                <div className="sm:hidden pt-0.5">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsExpanded(!isExpanded);
+                    }}
+                    aria-expanded={isExpanded}
+                    aria-label={isExpanded ? "Show less biography" : "Read full biography"}
+                    className="inline-flex items-center gap-1 text-[11px] font-mono tracking-wider text-pink-300 hover:text-pink-100 transition-colors py-1 focus:outline-none focus-visible:underline"
+                  >
+                    <span>{isExpanded ? 'Read Less' : 'Read More'}</span>
+                    {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Bottom Footer: Reflection Line & Flip Hint */}
+              <div className="w-full flex flex-col gap-2 mt-3 sm:mt-4">
+                <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-pink-400/30 to-transparent" />
+                <div className="flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-widest text-pink-300/60 font-mono">
+                  <span className="truncate max-w-[150px] xs:max-w-none">
+                    BIT
+                  </span>
+                  <div className="inline-flex items-center gap-1.5 text-pink-300/80 group-hover:text-pink-100 transition-colors">
+                    <RotateCw
+                      size={11}
+                      className="text-pink-400/90 transition-transform duration-500 group-hover:rotate-180"
+                    />
+                    <span className="hidden xs:inline">Swipe or tap to view photo</span>
+                    <span className="xs:hidden">Swipe / tap photo</span>
+                  </div>
                 </div>
               </div>
 
@@ -127,11 +314,13 @@ export function ProfileFrame({
           </div>
 
           {/* ==============================================================
-              BACK FACE: Full-Cover Profile Photograph (Edge-to-Edge)
+              BACK FACE: Full-Cover Personal Photograph (Edge-to-Edge)
              ============================================================== */}
           <div
             className={`absolute inset-0 w-full h-full rounded-2xl overflow-hidden p-[1px] bg-gradient-to-b from-pink-300/40 via-purple-400/25 to-pink-500/35 backdrop-blur-md shadow-2xl ${
-              effectiveReducedMotion && !isFlipped ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
+              effectiveReducedMotion && !isFlipped
+                ? 'opacity-0 pointer-events-none'
+                : 'opacity-100 pointer-events-auto'
             }`}
             style={{
               backfaceVisibility: 'hidden',
@@ -143,7 +332,7 @@ export function ProfileFrame({
               {!imageError ? (
                 <img
                   src={imageSrc}
-                  alt="Shwetha M - Personal Photograph"
+                  alt="Shwetha M - Personal Profile Photograph"
                   className="w-full h-full object-cover object-center rounded-[15px] block select-none pointer-events-none"
                   onError={() => setImageError(true)}
                   loading="eager"
@@ -153,7 +342,9 @@ export function ProfileFrame({
                 <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-slate-950/90 via-purple-950/45 to-slate-950/95">
                   <Camera size={36} className="text-pink-400/80 mb-3" />
                   <p className="text-sm font-serif text-pink-100 mb-1">Photograph Placeholder</p>
-                  <p className="text-[11px] font-mono text-pink-300/70">Place profile.jpg in public/assets/images/</p>
+                  <p className="text-[11px] font-mono text-pink-300/70">
+                    Place profile.jpg in public/assets/images/
+                  </p>
                 </div>
               )}
             </div>
