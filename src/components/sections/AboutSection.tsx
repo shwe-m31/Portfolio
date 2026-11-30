@@ -3,9 +3,10 @@ import { Sparkles, Terminal, Compass } from 'lucide-react';
 
 interface AboutSectionProps {
   progress: number;
+  isReducedMotion?: boolean;
 }
 
-export function AboutSection({ progress }: AboutSectionProps) {
+export function AboutSection({ progress, isReducedMotion }: AboutSectionProps) {
   // Active in range 0.15 - 0.33
   const calcOpacity = () => {
     if (progress < 0.15 || progress > 0.33) return 0;
@@ -51,9 +52,9 @@ export function AboutSection({ progress }: AboutSectionProps) {
           
         </div>
 
-        {/* RIGHT COLUMN: Cinematic Profile Frame */}
+        {/* RIGHT COLUMN: Cinematic Flipping Profile Card */}
         <div className="lg:col-span-5 flex justify-center items-center">
-          <ProfileFrame />
+          <ProfileFrame isReducedMotion={isReducedMotion} />
         </div>
 
       </div>

@@ -101,7 +101,7 @@ export function App() {
       {/* Storyline Sections Revealed by Scroll Position */}
       <main aria-label="Cinematic Portfolio Journey">
         <IntroSection progress={progress} />
-        <AboutSection progress={progress} />
+        <AboutSection progress={progress} isReducedMotion={isReducedMotion} />
         <SkillsSection
           progress={progress}
           selectedSkill={selectedSkill}
