@@ -14,7 +14,8 @@ export const CHAPTERS: ChapterInfo[] = [
   { index: 2, id: 'skills', title: 'The Constellation of Knowledge', romanNumeral: 'CHAPTER II', themeColor: '#a855f7' },
   { index: 3, id: 'projects', title: 'Worlds I Have Built', romanNumeral: 'CHAPTER III', themeColor: '#10b981' },
   { index: 4, id: 'achievements', title: 'Moments That Made Me', romanNumeral: 'CHAPTER IV', themeColor: '#f43f5e' },
-  { index: 5, id: 'contact', title: 'The Next Chapter Begins', romanNumeral: 'CHAPTER V', themeColor: '#f59e0b' },
+  { index: 5, id: 'sunrise', title: 'The Next Chapter Begins', romanNumeral: 'CHAPTER V', themeColor: '#f59e0b' },
+  { index: 6, id: 'contact', title: 'Connect', romanNumeral: 'CHAPTER VI', themeColor: '#ffffff' },
 ];
 
 export function useScrollProgress() {
@@ -38,10 +39,12 @@ export function useScrollProgress() {
         setCurrentChapter(CHAPTERS[2]);
       } else if (clamped < 0.74) {
         setCurrentChapter(CHAPTERS[3]);
-      } else if (clamped < 0.88) {
+      } else if (clamped < 0.865) {
         setCurrentChapter(CHAPTERS[4]);
-      } else {
+      } else if (clamped < 0.935) {
         setCurrentChapter(CHAPTERS[5]);
+      } else {
+        setCurrentChapter(CHAPTERS[6]);
       }
     };
 

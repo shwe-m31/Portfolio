@@ -63,5 +63,14 @@ export const CERTIFICATIONS: CertificationItem[] = [
     date: 'November 2025',
     credentialBadge: 'Google Coursera Verified',
     color: '#a855f7'
+  },
+  {
+    id: 'google-coursera-ai',
+    title: 'Programming in Java',
+    issuer: 'NPTEL - IIT KANPUR',
+    date: 'November 2026',
+    credentialBadge: 'NPTEL Verified',
+    color: '#a855f7'
   }
+
 ];

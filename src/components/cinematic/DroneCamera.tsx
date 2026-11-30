@@ -35,8 +35,9 @@ export function DroneCamera({ progress, isReducedMotion = false }: DroneCameraPr
     { t: 0.73, pos: new THREE.Vector3(1.0, 5.2, -76), look: new THREE.Vector3(0, 5.2, -90) },
     { t: 0.76, pos: new THREE.Vector3(0, 6.0, -78),   look: new THREE.Vector3(2.0, 6.0, -70) }, // 180° sweep
     { t: 0.82, pos: new THREE.Vector3(0, 6.2, -74),   look: new THREE.Vector3(0, 7.5, -60) }, // Crimson red aurora
-    { t: 0.90, pos: new THREE.Vector3(0, 7.0, -68),   look: new THREE.Vector3(0, 7.0, -85) },
-    { t: 1.00, pos: new THREE.Vector3(0, 8.5, -55),   look: new THREE.Vector3(0, 8.5, -98) }, // Golden sunrise
+    { t: 0.895, pos: new THREE.Vector3(0, 7.0, -68),  look: new THREE.Vector3(0, 7.0, -85) }, // Chapter V: Golden sunrise
+    { t: 0.94, pos: new THREE.Vector3(0, 8.0, -58),   look: new THREE.Vector3(0, 9.0, -90) }, // Ascending into cosmos
+    { t: 1.00, pos: new THREE.Vector3(0, 10.0, -45),  look: new THREE.Vector3(0, 14.0, -95) }, // Chapter VI: Celestial Star Vault
   ], []);
 
   // Interpolate smoothly between waypoints for any progress value

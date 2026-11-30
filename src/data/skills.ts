@@ -49,9 +49,7 @@ export const SKILL_CATEGORIES: SkillCategoryGroup[] = [
       { id: 'springboot', name: 'Spring Boot', category: 'Backend', color: '#4ade80', iconName: 'Layers' },
       { id: 'spring-jpa', name: 'Spring Data JPA', category: 'Backend', color: '#34d399', iconName: 'Network' },
       { id: 'rest-api', name: 'REST APIs', category: 'Backend', color: '#c084fc', iconName: 'Globe' },
-      { id: 'spring-sec', name: 'Spring Security & JWT', category: 'Backend', color: '#f43f5e', iconName: 'ShieldCheck' },
-      { id: 'nodejs', name: 'Node.js', category: 'Backend', color: '#22c55e', iconName: 'Server' },
-      { id: 'express', name: 'Express.js', category: 'Backend', color: '#94a3b8', iconName: 'Cpu' },
+      { id: 'spring-sec', name: 'Spring Security & JWT', category: 'Backend', color: '#f43f5e', iconName: 'ShieldCheck' }
     ]
   },
   {

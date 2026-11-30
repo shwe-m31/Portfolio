@@ -68,11 +68,14 @@ export function IntroSection({ progress }: IntroSectionProps) {
           className="absolute max-w-4xl px-4 transition-all duration-300 flex flex-col items-center"
         >
           <h1 className="font-serif text-3xl sm:text-5xl md:text-7xl font-light tracking-[0.16em] uppercase text-white cinematic-glow-pink leading-tight">
-            The Chronicles <br className="hidden sm:inline" />
+            Chronicles <br className="hidden sm:inline" />
             <span className="italic font-normal bg-gradient-to-r from-pink-200 via-purple-100 to-blue-200 bg-clip-text text-transparent">
               of Her Becoming
             </span>
           </h1>
+          <span className="text-xs sm:text-sm font-sans tracking-[0.55em] uppercase text-purple-200/90 font-light drop-shadow-[0_0_12px_rgba(216,180,254,0.5)]">
+            THE PORTFOLIO
+          </span>
           <div className="mt-4 w-28 h-[1px] bg-gradient-to-r from-transparent via-pink-400/60 to-transparent" />
         </div>
       )}
@@ -98,9 +101,7 @@ export function IntroSection({ progress }: IntroSectionProps) {
           <p className="text-xs sm:text-sm font-sans tracking-[0.45em] uppercase text-pink-300 font-medium drop-shadow-[0_0_10px_rgba(244,114,182,0.4)]">
             Powered by Passion. Driven by Dreams.
           </p>
-          <span className="text-[11px] font-sans tracking-[0.3em] uppercase text-slate-400 mt-3">
-            Entering the Aurora &bull; Scroll to fly
-          </span>
+          
         </div>
       )}
 

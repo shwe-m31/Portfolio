@@ -8,7 +8,7 @@ interface ProfileFrameProps {
 }
 
 export function ProfileFrame({
-  imageSrc = '/assets/images/profile.jpg',
+  imageSrc = '/assets/images/image.png',
   isReducedMotion: propReducedMotion,
 }: ProfileFrameProps) {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -300,7 +300,7 @@ export function ProfileFrame({
                       className="text-pink-400/90 transition-transform duration-500 group-hover:rotate-180"
                     />
                     <span className="hidden xs:inline">Swipe or tap to view photo</span>
-                    <span className="xs:hidden">Swipe / tap photo</span>
+                    <span className="xs:hidden">Tap photo</span>
                   </div>
                 </div>
               </div>

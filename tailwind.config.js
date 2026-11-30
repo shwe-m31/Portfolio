@@ -6,6 +6,9 @@ export default {
   ],
   theme: {
     extend: {
+      screens: {
+        xs: '380px',
+      },
       fontFamily: {
         serif: ['Cormorant Garamond', 'Playfair Display', 'serif'],
         sans: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],

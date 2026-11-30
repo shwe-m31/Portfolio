@@ -15,10 +15,11 @@ export function Stars({ count = 3500 }: StarsProps) {
 
     const starTints = [
       new THREE.Color('#ffffff'),
-      new THREE.Color('#e0f2fe'),
-      new THREE.Color('#f5d0fe'),
-      new THREE.Color('#fef08a'),
-      new THREE.Color('#a7f3d0'),
+      new THREE.Color('#f8fafc'),
+      new THREE.Color('#f1f5f9'),
+      new THREE.Color('#e2e8f0'),
+      new THREE.Color('#cbd5e1'),
+      new THREE.Color('#94a3b8'),
     ];
 
     for (let i = 0; i < count; i++) {

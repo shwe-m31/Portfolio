@@ -39,16 +39,21 @@ export function CinematicLighting({ progress }: CinematicLightingProps) {
       ambientHex = '#041f1a';
       keyHex = '#10b981';
       keyIntensity = 1.6;
-    } else if (progress < 0.88) {
+    } else if (progress < 0.865) {
       // Achievements: Crimson Red & Rose
       ambientHex = '#240810';
       keyHex = '#f43f5e';
       keyIntensity = 1.5;
-    } else {
-      // Contact: Golden sunrise & amber warmth
+    } else if (progress < 0.935) {
+      // Chapter V: Golden sunrise & amber warmth
       ambientHex = '#2d1808';
       keyHex = '#f59e0b';
       keyIntensity = 2.2;
+    } else {
+      // Chapter VI: Pure black space with stars only - neutral monochromatic light
+      ambientHex = '#000000';
+      keyHex = '#ffffff';
+      keyIntensity = 0.35;
     }
 
     const targetAmbient = new THREE.Color(ambientHex);
@@ -59,6 +64,8 @@ export function CinematicLighting({ progress }: CinematicLightingProps) {
     keyLightRef.current.intensity = THREE.MathUtils.lerp(keyLightRef.current.intensity, keyIntensity, 0.08);
   });
 
+  const isChapter6 = progress >= 0.935;
+
   return (
     <>
       <ambientLight ref={ambientLightRef} intensity={0.8} />
@@ -68,8 +75,12 @@ export function CinematicLighting({ progress }: CinematicLightingProps) {
         intensity={1.2}
         castShadow
       />
-      {/* Subtle blue rim light */}
-      <directionalLight position={[-15, 10, -20]} color="#38bdf8" intensity={0.4} />
+      {/* Subtle rim light - deactivated in Chapter VI to keep pure black background */}
+      <directionalLight
+        position={[-15, 10, -20]}
+        color={isChapter6 ? '#000000' : '#38bdf8'}
+        intensity={isChapter6 ? 0 : 0.4}
+      />
     </>
   );
 }

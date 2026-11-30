@@ -39,22 +39,26 @@ export function CinematicCanvas({
     } else if (p < 0.74) {
       // Chapter III: Emerald Green Aurora
       return { a: '#022c22', b: '#059669', c: '#34d399', intensity: 1.7, opacity: 0.95 };
-    } else if (p < 0.88) {
+    } else if (p < 0.865) {
       // Chapter IV: Crimson Red Aurora
       return { a: '#4c0519', b: '#e11d48', c: '#fb7185', intensity: 1.5, opacity: 0.9 };
-    } else {
+    } else if (p < 0.935) {
       // Chapter V: Golden Sunrise
       return { a: '#451a03', b: '#d97706', c: '#fef08a', intensity: 1.8, opacity: 0.85 };
+    } else {
+      // Chapter VI: Pure black space with stars only - strictly NO aurora
+      return { a: '#000000', b: '#000000', c: '#000000', intensity: 0, opacity: 0 };
     }
   };
 
+  const isChapter6 = progress >= 0.935;
   const aurora = getAuroraColors(progress);
 
   // Controlled chapter visibility flags to avoid visual clutter
   const showMoon = progress >= 0.22 && progress <= 0.56;
   const showSkills3D = progress >= 0.35 && progress <= 0.53;
   const showLake = progress >= 0.44 && progress <= 0.80;
-  const showSunrise = progress >= 0.84;
+  const showSunrise = progress >= 0.84 && progress < 0.935;
 
   return (
     <div className="fixed inset-0 pointer-events-auto z-0 overflow-hidden">
@@ -67,8 +71,8 @@ export function CinematicCanvas({
           alpha: false,
         }}
       >
-        <color attach="background" args={['#030511']} />
-        <fog attach="fog" args={['#030511', 25, 140]} />
+        <color attach="background" args={[isChapter6 ? '#000000' : '#030511']} />
+        <fog attach="fog" args={[isChapter6 ? '#000000' : '#030511', isChapter6 ? 80 : 25, isChapter6 ? 250 : 140]} />
 
         {/* Cinematic Drone Camera */}
         <DroneCamera progress={progress} isReducedMotion={isReducedMotion} />
@@ -76,41 +80,47 @@ export function CinematicCanvas({
         {/* Dynamic Multi-Color Lighting */}
         <CinematicLighting progress={progress} />
 
-        {/* Celestial Star Vault */}
+        {/* Celestial Star Vault - The only visual element in Chapter VI */}
         <Stars count={quality.starCount} />
 
-        {/* Cinematic Snowfall Passing Camera */}
-        <SnowParticles count={quality.snowParticleCount} speed={isReducedMotion ? 0.6 : 1.2} />
+        {/* Cinematic Snowfall Passing Camera (Hidden in Chapter VI pure space) */}
+        {!isChapter6 && (
+          <SnowParticles count={quality.snowParticleCount} speed={isReducedMotion ? 0.6 : 1.2} />
+        )}
 
-        {/* Primary Animated Aurora Ribbon Layer */}
-        <AuroraShader
-          colorA={aurora.a}
-          colorB={aurora.b}
-          colorC={aurora.c}
-          intensity={aurora.intensity}
-          opacity={aurora.opacity}
-          position={[0, 24, -30]}
-          height={38}
-          waveAmplitude={isReducedMotion ? 1.0 : 3.2}
-          frequency={0.22}
-        />
+        {/* Primary Animated Aurora Ribbon Layer (Hidden in Chapter VI) */}
+        {!isChapter6 && (
+          <AuroraShader
+            colorA={aurora.a}
+            colorB={aurora.b}
+            colorC={aurora.c}
+            intensity={aurora.intensity}
+            opacity={aurora.opacity}
+            position={[0, 24, -30]}
+            height={38}
+            waveAmplitude={isReducedMotion ? 1.0 : 3.2}
+            frequency={0.22}
+          />
+        )}
 
-        {/* Secondary High-Altitude Flowing Aurora Curtain */}
-        <AuroraShader
-          colorA={aurora.b}
-          colorB={aurora.a}
-          colorC={aurora.c}
-          intensity={aurora.intensity * 0.75}
-          opacity={aurora.opacity * 0.65}
-          position={[10, 32, -60]}
-          rotation={[0, 0.25, 0.05]}
-          height={45}
-          waveAmplitude={isReducedMotion ? 0.8 : 2.5}
-          frequency={0.18}
-        />
+        {/* Secondary High-Altitude Flowing Aurora Curtain (Hidden in Chapter VI) */}
+        {!isChapter6 && (
+          <AuroraShader
+            colorA={aurora.b}
+            colorB={aurora.a}
+            colorC={aurora.c}
+            intensity={aurora.intensity * 0.75}
+            opacity={aurora.opacity * 0.65}
+            position={[10, 32, -60]}
+            rotation={[0, 0.25, 0.05]}
+            height={45}
+            waveAmplitude={isReducedMotion ? 0.8 : 2.5}
+            frequency={0.18}
+          />
+        )}
 
-        {/* Continuous Snow and Ice Terrain */}
-        <IceTerrain />
+        {/* Continuous Snow and Ice Terrain (Hidden in Chapter VI pure deep space) */}
+        {!isChapter6 && <IceTerrain />}
 
         {/* Chapter II Celestial Full Moon */}
         {showMoon && <Moon position={[0, 18, -35]} radius={5.8} />}

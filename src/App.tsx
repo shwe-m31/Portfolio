@@ -6,6 +6,7 @@ import { AboutSection } from './components/sections/AboutSection';
 import { SkillsSection } from './components/sections/SkillsSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
 import { AchievementsSection } from './components/sections/AchievementsSection';
+import { SunriseSection } from './components/sections/SunriseSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { UnderwaterOverlay } from './components/ui/UnderwaterOverlay';
 import { JourneyProgress } from './components/ui/JourneyProgress';
@@ -54,8 +55,9 @@ export function App() {
       1: 0.22,
       2: 0.42,
       3: 0.65,
-      4: 0.82,
-      5: 0.94,
+      4: 0.81,
+      5: 0.895,
+      6: 0.97,
     };
     const targetProgress = targets[chapterIndex] ?? 0;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -68,11 +70,13 @@ export function App() {
     }
   };
 
+  const isChapter6 = progress >= 0.935;
+
   return (
     <div className="relative bg-black text-white selection:bg-pink-500 selection:text-white">
-      {/* Cinematic Vignette and Subtle Grain */}
-      <div className="cinematic-vignette" />
-      <div className="cinematic-scanlines" />
+      {/* Cinematic Vignette and Subtle Grain (Hidden in Chapter VI pure black celestial space) */}
+      {!isChapter6 && <div className="cinematic-vignette" />}
+      {!isChapter6 && <div className="cinematic-scanlines" />}
 
       {/* 3D Cinematic Canvas (fixed full-screen background) */}
       <CinematicCanvas
@@ -110,6 +114,7 @@ export function App() {
         />
         <ProjectsSection progress={progress} />
         <AchievementsSection progress={progress} />
+        <SunriseSection progress={progress} />
         <ContactSection progress={progress} />
       </main>
 
