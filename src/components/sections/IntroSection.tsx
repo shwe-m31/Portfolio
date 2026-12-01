@@ -43,7 +43,7 @@ export function IntroSection({ progress }: IntroSectionProps) {
           style={{ opacity: op1 }}
           className="absolute max-w-xl px-4 transition-all duration-300"
         >
-          <span className="text-xs sm:text-sm font-sans tracking-[0.45em] uppercase text-blue-200/90 font-light drop-shadow-[0_0_12px_rgba(147,197,253,0.5)]">
+          <span className="text-[clamp(0.875rem,2vw,1.125rem)] font-sans tracking-[0.35em] sm:tracking-[0.45em] uppercase text-blue-200/90 font-light drop-shadow-[0_0_12px_rgba(147,197,253,0.5)]">
             A Dream Production
           </span>
         </div>
@@ -55,7 +55,7 @@ export function IntroSection({ progress }: IntroSectionProps) {
           style={{ opacity: op2 }}
           className="absolute max-w-xl px-4 transition-all duration-300"
         >
-          <span className="text-xs sm:text-sm font-sans tracking-[0.55em] uppercase text-purple-200/90 font-light drop-shadow-[0_0_12px_rgba(216,180,254,0.5)]">
+          <span className="text-[clamp(0.875rem,2vw,1.125rem)] font-sans tracking-[0.4em] sm:tracking-[0.55em] uppercase text-purple-200/90 font-light drop-shadow-[0_0_12px_rgba(216,180,254,0.5)]">
             Proudly Presents
           </span>
         </div>
@@ -67,13 +67,13 @@ export function IntroSection({ progress }: IntroSectionProps) {
           style={{ opacity: op3 }}
           className="absolute max-w-4xl px-4 transition-all duration-300 flex flex-col items-center"
         >
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-7xl font-light tracking-[0.16em] uppercase text-white cinematic-glow-pink leading-tight">
+          <h1 className="font-serif text-[clamp(2.1rem,6vw,4.75rem)] font-light tracking-[0.12em] sm:tracking-[0.16em] uppercase text-white cinematic-glow-pink leading-tight">
             Chronicles <br className="hidden sm:inline" />
             <span className="italic font-normal bg-gradient-to-r from-pink-200 via-purple-100 to-blue-200 bg-clip-text text-transparent">
               of Her Becoming
             </span>
           </h1>
-          <span className="text-xs sm:text-sm font-sans tracking-[0.55em] uppercase text-purple-200/90 font-light drop-shadow-[0_0_12px_rgba(216,180,254,0.5)]">
+          <span className="text-[clamp(0.875rem,2vw,1.125rem)] font-sans tracking-[0.4em] sm:tracking-[0.55em] uppercase text-purple-200/90 font-light drop-shadow-[0_0_12px_rgba(216,180,254,0.5)] mt-2">
             THE PORTFOLIO
           </span>
           <div className="mt-4 w-28 h-[1px] bg-gradient-to-r from-transparent via-pink-400/60 to-transparent" />
@@ -86,7 +86,7 @@ export function IntroSection({ progress }: IntroSectionProps) {
           style={{ opacity: op4 }}
           className="absolute max-w-2xl px-6 transition-all duration-300"
         >
-          <p className="font-serif italic text-lg sm:text-2xl md:text-3xl font-light text-slate-100 leading-relaxed cinematic-subtle-glow">
+          <p className="font-serif italic text-[clamp(1.25rem,3vw,2.1rem)] font-light text-slate-100 leading-relaxed cinematic-subtle-glow">
             &ldquo;A story of dreams, ambition, curiosity &amp; a girl destined to create her own path.&rdquo;
           </p>
         </div>
@@ -98,7 +98,7 @@ export function IntroSection({ progress }: IntroSectionProps) {
           style={{ opacity: op5 }}
           className="absolute max-w-xl px-4 transition-all duration-300 flex flex-col items-center"
         >
-          <p className="text-xs sm:text-sm font-sans tracking-[0.45em] uppercase text-pink-300 font-medium drop-shadow-[0_0_10px_rgba(244,114,182,0.4)]">
+          <p className="text-[clamp(0.875rem,2vw,1.125rem)] font-sans tracking-[0.35em] sm:tracking-[0.45em] uppercase text-pink-300 font-medium drop-shadow-[0_0_10px_rgba(244,114,182,0.4)]">
             Powered by Passion. Driven by Dreams.
           </p>
           
@@ -108,7 +108,7 @@ export function IntroSection({ progress }: IntroSectionProps) {
       {/* Opening scroll cue */}
       {progress < 0.025 && (
         <div className="absolute bottom-8 flex flex-col items-center gap-2 opacity-75 animate-bounce">
-          <span className="text-[10px] uppercase tracking-[0.35em] text-slate-300 font-sans">
+          <span className="text-xs sm:text-sm uppercase tracking-[0.3em] sm:tracking-[0.35em] text-slate-300 font-sans">
             Scroll to begin journey
           </span>
           <ChevronDown size={18} className="text-pink-300" />

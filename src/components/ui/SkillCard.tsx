@@ -19,7 +19,7 @@ export function SkillCard({ skill, onSelect }: SkillCardProps) {
     <button
       type="button"
       onClick={() => onSelect(skill)}
-      className="group relative flex flex-col items-center justify-center w-[76px] xs:w-[80px] sm:w-[84px] md:w-[88px] h-[78px] xs:h-[82px] sm:h-[86px] md:h-[90px] shrink-0 p-1 sm:p-1.5 rounded-xl bg-slate-950/70 hover:bg-purple-950/50 border border-purple-500/20 hover:border-purple-400/50 shadow-md hover:shadow-[0_0_15px_rgba(168,85,247,0.25)] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 select-none"
+      className="group relative flex flex-col items-center justify-center w-[80px] xs:w-[84px] sm:w-[88px] md:w-[92px] h-[80px] xs:h-[84px] sm:h-[88px] md:h-[92px] shrink-0 p-1 sm:p-1.5 rounded-xl bg-slate-950/70 hover:bg-purple-950/50 border border-purple-500/20 hover:border-purple-400/50 shadow-md hover:shadow-[0_0_15px_rgba(168,85,247,0.25)] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 select-none"
       title={skill.name}
       aria-label={`Inspect ${skill.name}`}
     >
@@ -38,7 +38,7 @@ export function SkillCard({ skill, onSelect }: SkillCardProps) {
       </div>
 
       {/* 2. Skill Name (cleanly aligned, no progress bar, compact margin) */}
-      <span className="mt-1 w-full text-center text-[9.5px] xs:text-[10px] sm:text-[10.5px] md:text-[11px] font-sans font-medium text-slate-200 group-hover:text-white transition-colors duration-200 truncate px-0.5">
+      <span className="mt-1 w-full text-center text-[11px] xs:text-[11.5px] sm:text-xs md:text-[12.5px] font-sans font-medium text-slate-200 group-hover:text-white transition-colors duration-200 truncate px-0.5 leading-tight">
         {displayName}
       </span>
     </button>

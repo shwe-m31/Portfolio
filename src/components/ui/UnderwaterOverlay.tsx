@@ -38,11 +38,11 @@ export function UnderwaterOverlay({ progress }: UnderwaterOverlayProps) {
         <span className="w-3 h-3 rounded-full bg-teal-100/40 blur-[1px] translate-y-8" />
       </div>
 
-      <div className="relative text-center z-10 select-none">
-        <span className="text-xs uppercase tracking-[0.4em] text-teal-200 font-sans font-light">
+      <div className="relative text-center z-10 select-none px-4">
+        <span className="text-xs sm:text-sm md:text-base uppercase tracking-[0.32em] sm:tracking-[0.4em] text-teal-200 font-sans font-light">
           THE STORY DOESN'T END HERE
         </span>
-        <h4 className="font-serif italic text-xl sm:text-2xl text-white font-light mt-1">
+        <h4 className="font-serif italic text-[clamp(1.35rem,3vw,1.85rem)] text-white font-light mt-1.5">
           The next chapter awaits &bull; endless stories left to write
         </h4>
       </div>

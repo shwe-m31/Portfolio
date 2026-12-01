@@ -108,30 +108,30 @@ export function ProjectsSection({ progress }: ProjectsSectionProps) {
   return (
     <div
       style={{ opacity }}
-      className="fixed inset-0 pointer-events-none z-10 flex flex-col justify-between p-2.5 sm:p-4 md:p-6 lg:p-8 transition-opacity duration-300"
+      className="fixed inset-0 pointer-events-none z-10 flex flex-col justify-between pt-[4.75rem] sm:pt-20 md:pt-24 pb-3 sm:pb-5 md:pb-6 px-2.5 sm:px-4 md:px-6 lg:px-8 transition-opacity duration-300 overflow-x-hidden"
     >
       {/* Top Header: Chapter Heading & Project Selector Tabs */}
-      <div className="max-w-4xl mx-auto text-center pointer-events-auto mt-4 sm:mt-5 md:mt-6 space-y-1.5 sm:space-y-2">
+      <div className="w-full max-w-4xl mx-auto text-center pointer-events-auto px-1 sm:px-2 space-y-1.5 sm:space-y-2 shrink-0">
         {/* Chapter III Heading (Matching reference hierarchy & styling) */}
         <div className="space-y-1 sm:space-y-1.5">
-          <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.3em] text-emerald-300/80">
-            <Sparkles size={12} className="text-emerald-400" />
+          <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-[0.18em] sm:tracking-[0.28em] text-emerald-300/85 max-w-full">
+            <Sparkles size={13} className="text-emerald-400 shrink-0" />
             <span>Worlds I Have Built</span>
           </div>
-          <h2 className="font-serif text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white font-light tracking-wide uppercase">
+          <h2 className="font-serif text-[clamp(1.25rem,3.4vw,2.5rem)] text-white font-light tracking-wide uppercase leading-tight px-1 break-words">
             FROM THOUGHTS TO CREATIONS
           </h2>
         </div>
 
         {/* Project Selector Tabs (SMART, AUTOMATED, LEAVE) */}
-        <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-0.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-0.5">
           {PROJECTS.map((proj, pIdx) => (
             <button
               key={proj.id}
               type="button"
               onClick={() => handleSelectProject(pIdx)}
               aria-label={`Switch to project ${proj.title}`}
-              className={`px-3 py-1 rounded-full text-xs font-sans tracking-wider transition-all duration-300 cursor-pointer ${
+              className={`px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-[13px] font-sans tracking-wider transition-all duration-300 cursor-pointer ${
                 currentIndex === pIdx
                   ? 'bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.5)]'
                   : 'bg-black/50 text-slate-300 hover:text-white border border-white/10'
@@ -145,7 +145,7 @@ export function ProjectsSection({ progress }: ProjectsSectionProps) {
 
       {/* Center: Horizontal Project Carousel */}
       <div
-        className="my-auto pointer-events-auto w-full max-w-5xl mx-auto relative px-1 sm:px-6"
+        className="my-auto pointer-events-auto w-full max-w-5xl mx-auto relative px-0.5 sm:px-8 lg:px-10 pt-2 sm:pt-3"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}

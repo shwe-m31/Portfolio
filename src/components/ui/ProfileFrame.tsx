@@ -211,9 +211,9 @@ export function ProfileFrame({
               {/* Top Header Bar: Developer Monogram Emblem & Role */}
               <div className="flex items-center justify-between gap-3 shrink-0">
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center p-0.5 bg-gradient-to-tr from-pink-500/40 via-purple-400/30 to-violet-600/40 border border-pink-300/30 shadow-[0_0_15px_rgba(244,114,182,0.25)]">
+                  <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center p-0.5 bg-gradient-to-tr from-pink-500/40 via-purple-400/30 to-violet-600/40 border border-pink-300/30 shadow-[0_0_15px_rgba(244,114,182,0.25)]">
                     <div className="w-full h-full rounded-full bg-slate-950/90 flex items-center justify-center">
-                      <span className="font-serif text-xs sm:text-sm font-light tracking-wider bg-gradient-to-b from-pink-200 via-purple-200 to-violet-300 bg-clip-text text-transparent">
+                      <span className="font-serif text-sm sm:text-base font-light tracking-wider bg-gradient-to-b from-pink-200 via-purple-200 to-violet-300 bg-clip-text text-transparent">
                         SM
                       </span>
                     </div>
@@ -222,10 +222,10 @@ export function ProfileFrame({
                     </div>
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-serif text-sm sm:text-[25px] font-bold text-[#3B123F] tracking-wide cinematic-glow-pink leading-tight">
+                    <span className="font-serif text-[clamp(1.2rem,3.6vw,1.65rem)] font-bold text-[#3B123F] tracking-wide cinematic-glow-pink leading-tight">
                       Shwetha M
                     </span>
-                    <span className="text-[14px] sm:text-[15px] uppercase tracking-widest text-[#4A1648] font-bold">
+                    <span className="text-[13px] xs:text-[14px] sm:text-[15.5px] uppercase tracking-wider sm:tracking-widest text-[#4A1648] font-bold">
                       Full-Stack &amp; Systems Developer
                     </span>
                   </div>
@@ -236,13 +236,13 @@ export function ProfileFrame({
 
               {/* Introductory Cinematic Quote */}
               <div className="p-2.5 xs:p-4 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-950/70 border border-pink-500/20 backdrop-blur-md shadow-md shrink-0">
-                <blockquote className="font-serif italic text-base xs:text-lg sm:text-xl md:text-2xl font-light text-pink-100/95 leading-snug cinematic-glow-pink border-l-2 border-pink-400/60 pl-3">
+                <blockquote className="font-serif italic text-[clamp(1.1rem,3vw,1.55rem)] font-light text-pink-100/95 leading-snug cinematic-glow-pink border-l-2 border-pink-400/60 pl-3">
                   &ldquo;Hi, I am Shwetha Mohanraj.&rdquo;
                 </blockquote>
               </div>
 
               {/* Biography Details */}
-              <div className="space-y-2 sm:space-y-2.5 text-[13px] xs:text-[14px] sm:text-[15px] md:text-[15.5px] text-slate-200 leading-relaxed font-sans overflow-hidden"><p>
+              <div className="space-y-2 sm:space-y-2.5 text-[13.5px] xs:text-[14.5px] sm:text-[15.5px] md:text-[16px] text-slate-200 leading-relaxed font-sans overflow-hidden"><p>
                   I am an IT undergraduate at <span className="text-pink-300 font-medium">Bannari Amman Institute of Technology</span> (CGPA: 8.29), passionate about engineering meaningful web applications and transforming ambitious ideas into functional digital realities.
                 </p>
 
@@ -254,13 +254,13 @@ export function ProfileFrame({
 
                   {/* Core Focus Tags */}
                   <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
-                    <span className="px-2.5 py-1 sm:py-1 rounded-lg bg-pink-950/40 border border-pink-500/20 text-[10px] sm:text-[13px] text-pink-200 font-mono">
+                    <span className="px-2.5 py-1 rounded-lg bg-pink-950/40 border border-pink-500/20 text-[11px] sm:text-[13px] text-pink-200 font-mono">
                       Java &bull; Spring Boot
                     </span>
-                    <span className="px-2.5 py-1 sm:py-1 rounded-lg bg-purple-950/40 border border-purple-500/20 text-[10px] sm:text-[13px] text-purple-200 font-mono">
+                    <span className="px-2.5 py-1 rounded-lg bg-purple-950/40 border border-purple-500/20 text-[11px] sm:text-[13px] text-purple-200 font-mono">
                       Full-Stack &bull; React
                     </span>
-                    <span className="px-2.5 py-1 sm:py-1 rounded-lg bg-indigo-950/40 border border-indigo-500/20 text-[10px] sm:text-[13px] text-indigo-200 font-mono">
+                    <span className="px-2.5 py-1 rounded-lg bg-indigo-950/40 border border-indigo-500/20 text-[11px] sm:text-[13px] text-indigo-200 font-mono">
                       Data Structures &bull; SQL
                     </span>
                   </div>
@@ -276,10 +276,10 @@ export function ProfileFrame({
                     }}
                     aria-expanded={isExpanded}
                     aria-label={isExpanded ? "Show less biography" : "Read full biography"}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-[12px] font-sans font-medium text-pink-200 tracking-wide transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-xs font-sans font-medium text-pink-200 tracking-wide transition cursor-pointer"
                   >
                     <span>{isExpanded ? 'Read Less' : 'Read More'}</span>
-                    {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                    {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                   </button>
                 </div>
               </div>
@@ -287,7 +287,7 @@ export function ProfileFrame({
               {/* Bottom Footer: Reflection Line & Flip Hint */}
               <div className="w-full flex flex-col gap-2 shrink-0 pt-1">
                 <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-pink-400/30 to-transparent" />
-                <div className="flex items-center justify-between text-[11px] sm:text-[13px] uppercase tracking-wider text-pink-300/70 font-mono"><span className="truncate max-w-[160px] xs:max-w-none">
+                <div className="flex items-center justify-between text-xs sm:text-[13px] uppercase tracking-wider text-pink-300/70 font-mono"><span className="truncate max-w-[160px] xs:max-w-none">
                     BIT
                   </span>
                   <div className="inline-flex items-center gap-1.5 text-pink-300/90 group-hover:text-pink-100 transition-colors">

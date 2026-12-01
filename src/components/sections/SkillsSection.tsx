@@ -64,11 +64,11 @@ function SkillCategorySquarePanel({
 
   return (
     <div
-      className="flex-shrink-0 snap-center w-[255px] xs:w-[270px] sm:w-[285px] md:w-[295px] lg:w-[310px] h-[255px] xs:h-[270px] sm:h-[285px] md:h-[295px] lg:h-[310px] aspect-square rounded-3xl bg-slate-950/85 border border-purple-500/25 backdrop-blur-md p-3 sm:p-4 md:p-4.5 shadow-2xl flex flex-col justify-between overflow-hidden relative"
+      className="flex-shrink-0 snap-center w-[265px] xs:w-[280px] sm:w-[295px] md:w-[305px] lg:w-[320px] h-[265px] xs:h-[280px] sm:h-[295px] md:h-[305px] lg:h-[320px] aspect-square rounded-3xl bg-slate-950/85 border border-purple-500/25 backdrop-blur-md p-3 sm:p-4 md:p-4.5 shadow-2xl flex flex-col justify-between overflow-hidden relative"
     >
       {/* 1. Category Header with Title, Separator Line & Mini Scroll Controls if overflow */}
       <div className="flex items-center gap-2 mb-1.5 pb-1 border-b border-purple-500/15 shrink-0">
-        <span className="text-[10px] xs:text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-purple-200/90 font-sans truncate">
+        <span className="text-xs sm:text-[13px] md:text-sm font-semibold tracking-wider uppercase text-purple-200/90 font-sans truncate">
           {category.name}
         </span>
         <div className="flex-1 h-px bg-gradient-to-r from-purple-500/40 via-purple-500/15 to-transparent" />
@@ -125,7 +125,7 @@ function SkillCategorySquarePanel({
                 <SkillCard skill={col.bottom} onSelect={onSelectSkill} />
               ) : (
                 /* Invisible placeholder to preserve equal grid balancing */
-                <div className="w-[76px] xs:w-[80px] sm:w-[84px] md:w-[88px] h-[78px] xs:h-[82px] sm:h-[86px] md:h-[90px] invisible pointer-events-none" />
+                <div className="w-[80px] xs:w-[84px] sm:w-[88px] md:w-[92px] h-[80px] xs:h-[84px] sm:h-[88px] md:h-[92px] invisible pointer-events-none" />
               )}
             </div>
           ))}
@@ -139,7 +139,7 @@ function SkillCategorySquarePanel({
 
       {/* 3. Subtle bottom hint if category has overflow skills */}
       {hasOverflowSkills && (
-        <div className="text-[9px] text-purple-300/40 text-center uppercase tracking-widest font-mono shrink-0 pt-0.5">
+        <div className="text-[10px] sm:text-[11px] text-purple-300/50 text-center uppercase tracking-wider font-mono shrink-0 pt-0.5">
           {category.skills.length} skills &bull; scroll inside to explore
         </div>
       )}
@@ -229,7 +229,7 @@ export function SkillsSection({
   return (
     <div
       style={{ opacity }}
-      className="fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center p-2.5 sm:p-4 md:p-6 transition-opacity duration-300"
+      className="fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center pt-[4.5rem] sm:pt-20 pb-3 px-2.5 sm:px-4 md:px-6 transition-opacity duration-300 overflow-y-auto"
     >
       {/* Unified container eliminating excessive vertical gap between filters and containers */}
       <div className="w-full max-w-6xl flex flex-col items-center gap-2 sm:gap-3 my-auto">
@@ -237,12 +237,12 @@ export function SkillsSection({
         {/* ==============================================================
             CHAPTER II HEADING (Matching reference hierarchy & styling)
            ============================================================== */}
-        <div className="text-center pointer-events-auto space-y-1 sm:space-y-1.5">
-          <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.3em] text-purple-300/80">
-            <Sparkles size={12} className="text-purple-400" />
+        <div className="text-center pointer-events-auto space-y-1 sm:space-y-1.5 px-1">
+          <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-[0.2em] sm:tracking-[0.28em] text-purple-300/85">
+            <Sparkles size={13} className="text-purple-400 shrink-0" />
             <span>The Constellation of Knowledge</span>
           </div>
-          <h2 className="font-serif text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white font-light tracking-wide uppercase">
+          <h2 className="font-serif text-[clamp(1.25rem,3.2vw,2.5rem)] text-white font-light tracking-wide uppercase leading-tight">
             THE TECHNOLOGIES BEHIND THE VISION
           </h2>
         </div>
@@ -256,20 +256,20 @@ export function SkillsSection({
               <button
                 type="button"
                 onClick={() => setActiveCategory('All')}
-                className={`px-3 py-1 rounded-full text-xs font-sans tracking-wider transition-all duration-300 cursor-pointer ${
+                className={`px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-[13px] font-sans tracking-wider transition-all duration-300 cursor-pointer ${
                   activeCategory === 'All'
                     ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)]'
                     : 'bg-black/50 text-slate-300 hover:text-white border border-white/10'
                 }`}
               >
-                All Constellations
+                All Technologies
               </button>
               {SKILL_CATEGORIES.map((cat) => (
                 <button
                   key={cat.name}
                   type="button"
                   onClick={() => setActiveCategory(cat.name)}
-                  className={`px-3 py-1 rounded-full text-xs font-sans tracking-wider transition-all duration-300 cursor-pointer ${
+                  className={`px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-[13px] font-sans tracking-wider transition-all duration-300 cursor-pointer ${
                     activeCategory === cat.name
                       ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)]'
                       : 'bg-black/50 text-slate-300 hover:text-white border border-white/10'
@@ -355,73 +355,7 @@ export function SkillsSection({
       {/* ==============================================================
           SELECTED SKILL DETAIL MODAL (Preserved behavior & styling)
          ============================================================== */}
-      {selectedSkill && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md pointer-events-auto transition-all animate-fadeIn">
-          <div
-            className="relative w-full max-w-md rounded-3xl p-6 sm:p-8 bg-slate-950/95 border border-purple-500/30 shadow-[0_0_50px_rgba(168,85,247,0.25)] space-y-5"
-            style={{ borderColor: `${selectedSkill.color}40` }}
-          >
-            {/* Close Button */}
-            <button
-              onClick={onCloseSkill}
-              aria-label="Close skill modal"
-              className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition cursor-pointer"
-            >
-              <X size={18} />
-            </button>
-
-            {/* Modal Header */}
-            <div className="flex items-center gap-4">
-              <div
-                className="w-16 h-16 rounded-2xl flex items-center justify-center bg-black/60 shadow-inner"
-                style={{
-                  border: `2px solid ${selectedSkill.color}80`,
-                  boxShadow: `0 0 20px ${selectedSkill.color}30`,
-                }}
-              >
-                <SkillLogo
-                  skillId={selectedSkill.id}
-                  className="w-8 h-8 object-contain"
-                />
-              </div>
-              <div>
-                <span
-                  className="text-[10px] font-mono tracking-widest uppercase block"
-                  style={{ color: selectedSkill.color }}
-                >
-                  {selectedSkill.category} Constellation
-                </span>
-                <h3 className="font-serif text-2xl font-light text-white tracking-wide">
-                  {selectedSkill.name}
-                </h3>
-              </div>
-            </div>
-
-            {/* Modal Body */}
-            <div className="space-y-4 text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-              <p>
-                {selectedSkill.levelDescription ||
-                  'Proficient software engineering mastery utilizing industry-standard patterns, high performance computational logic, and clean code principles.'}
-              </p>
-
-              <div className="p-3.5 rounded-xl bg-purple-950/30 border border-purple-500/20 text-xs text-purple-200/90 font-mono">
-                &bull; Status: Production Ready &bull; Core Competency
-              </div>
-            </div>
-
-            {/* Modal Actions */}
-            <div className="pt-2 flex justify-end">
-              <button
-                type="button"
-                onClick={onCloseSkill}
-                className="px-5 py-2 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-sans uppercase tracking-wider transition shadow-[0_0_15px_rgba(168,85,247,0.4)] cursor-pointer"
-              >
-                Done
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      
     </div>
   );
 }

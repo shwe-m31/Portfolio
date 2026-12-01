@@ -20,7 +20,7 @@ export function AboutSection({ progress, isReducedMotion }: AboutSectionProps) {
   return (
     <div
       style={{ opacity }}
-      className="fixed inset-0 pointer-events-none z-10 flex items-center justify-center p-4 pt-16 sm:pt-6 md:p-8 transition-opacity duration-300 overflow-y-auto"
+      className="fixed inset-0 pointer-events-none z-10 flex items-center justify-center p-4 pt-20 sm:pt-20 md:p-8 transition-opacity duration-300 overflow-y-auto"
     >
       <div className="max-w-2xl lg:max-w-3xl w-full mx-auto pointer-events-auto my-auto flex justify-center items-center">
         <ProfileFrame isReducedMotion={isReducedMotion} />

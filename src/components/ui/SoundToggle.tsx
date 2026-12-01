@@ -69,7 +69,7 @@ export function SoundToggle() {
   return (
     <button
       onClick={toggleSound}
-      className="p-2.5 rounded-full glass-panel-subtle border border-white/10 hover:border-white/30 text-slate-300 hover:text-white transition shadow-lg backdrop-blur-md"
+      className="p-2 sm:p-2.5 rounded-full glass-panel-subtle border border-white/10 hover:border-white/30 text-slate-300 hover:text-white transition shadow-lg backdrop-blur-md"
       title={isPlaying ? 'Mute Celestial Ambiance' : 'Enable Celestial Ambiance'}
       aria-label={isPlaying ? 'Mute Celestial Ambiance' : 'Enable Celestial Ambiance'}
     >
