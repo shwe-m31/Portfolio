@@ -25,7 +25,7 @@ export const SKILL_CATEGORIES: SkillCategoryGroup[] = [
       { id: 'java', name: 'Java', category: 'Programming', color: '#f87171', iconName: 'Coffee' },
       { id: 'c-lang', name: 'C Language', category: 'Programming', color: '#60a5fa', iconName: 'Terminal' },
       { id: 'javascript', name: 'JavaScript', category: 'Programming', color: '#facc15', iconName: 'Code2' },
-      { id: 'mysql-lang', name: 'MySQL', category: 'Programming', color: '#38bdf8', iconName: 'Database' },
+      
     ]
   },
   {
@@ -35,31 +35,32 @@ export const SKILL_CATEGORIES: SkillCategoryGroup[] = [
     color: '#ec4899',
     skills: [
       { id: 'react', name: 'React', category: 'Frontend', color: '#22d3ee', iconName: 'Atom' },
+      { id: 'vite', name: 'Vite', category: 'Frontend', color: '#facc15', iconName: 'Sparkles' },
       { id: 'html5', name: 'HTML5', category: 'Frontend', color: '#fb923c', iconName: 'FileCode2' },
-      { id: 'css3', name: 'CSS3', category: 'Frontend', color: '#38bdf8', iconName: 'Palette' },
-      { id: 'js-fe', name: 'JavaScript (ES6+)', category: 'Frontend', color: '#facc15', iconName: 'Sparkles' },
+      { id: 'css3', name: 'CSS3', category: 'Frontend', color: '#38bdf8', iconName: 'Palette' }, 
     ]
   },
   {
-    name: 'Backend Architecture',
+    name: 'Backend + Database',
     description: 'Scalable services, secure authentication, and enterprise REST APIs',
     position: [0, 8, -8],
     color: '#8b5cf6',
     skills: [
       { id: 'springboot', name: 'Spring Boot', category: 'Backend', color: '#4ade80', iconName: 'Layers' },
-      { id: 'spring-jpa', name: 'Spring Data JPA', category: 'Backend', color: '#34d399', iconName: 'Network' },
-      { id: 'rest-api', name: 'REST APIs', category: 'Backend', color: '#c084fc', iconName: 'Globe' },
-      { id: 'spring-sec', name: 'Spring Security & JWT', category: 'Backend', color: '#f43f5e', iconName: 'ShieldCheck' }
-    ]
+      { id: 'my-sql', name: 'MySQL', category: 'Backend', color: '#34d399', iconName: 'Network' },
+      { id: 'rest-api', name: 'REST APIs', category: 'Backend', color: '#c084fc', iconName: 'Globe' }
+      ]
   },
   {
-    name: 'Database Systems',
+    name: 'Deployment',
     description: 'Relational data modeling, indexing, and complex queries',
     position: [5, 6, -6],
     color: '#06b6d4',
     skills: [
-      { id: 'mysql', name: 'MySQL Database', category: 'Database', color: '#38bdf8', iconName: 'Database' },
-      { id: 'crud', name: 'Relational Schema & CRUD', category: 'Database', color: '#2dd4bf', iconName: 'Table' },
+      { id: 'vercel', name: 'Vercel', category: 'Database', color: '#38bdf8', iconName: 'Database' },
+      { id: 'render', name: 'Render', category: 'Database', color: '#2dd4bf', iconName: 'Table' },
+      { id: 'aiven', name: 'Aiven', category: 'Database', color: '#38bdf8', iconName: 'Database' },
+      { id: 'docker', name: 'Docker', category: 'Database', color: '#38bdf8', iconName: 'Database' },
     ]
   },
   {
@@ -81,9 +82,10 @@ export const SKILL_CATEGORIES: SkillCategoryGroup[] = [
     position: [0, 2, -5],
     color: '#f43f5e',
     skills: [
-      { id: 'oop', name: 'Object-Oriented Programming (OOP)', category: 'Core Concepts', color: '#fb7185', iconName: 'Box' },
       { id: 'dsa', name: 'Data Structures & Algorithms (DSA)', category: 'Core Concepts', color: '#a78bfa', iconName: 'GitCommit' },
-      { id: 'dbms', name: 'Database Management Systems (DBMS)', category: 'Core Concepts', color: '#38bdf8', iconName: 'Binary' },
+      { id: 'oop', name: 'Object-Oriented Programming (OOP)', category: 'Core Concepts', color: '#fb7185', iconName: 'Box' },
+      { id: 'cn', name: 'Computer Networks', category: 'Core Concepts', color: '#fb7185', iconName: 'Box' },
+      { id: 'mysql-lang', name: 'Database Management System', category: 'Programming', color: '#38bdf8', iconName: 'Database' },
     ]
   }
 ];

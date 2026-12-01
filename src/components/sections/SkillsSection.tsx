@@ -138,11 +138,7 @@ function SkillCategorySquarePanel({
       </div>
 
       {/* 3. Subtle bottom hint if category has overflow skills */}
-      {hasOverflowSkills && (
-        <div className="text-[10px] sm:text-[11px] text-purple-300/50 text-center uppercase tracking-wider font-mono shrink-0 pt-0.5">
-          {category.skills.length} skills &bull; scroll inside to explore
-        </div>
-      )}
+      
     </div>
   );
 }
@@ -238,11 +234,11 @@ export function SkillsSection({
             CHAPTER II HEADING (Matching reference hierarchy & styling)
            ============================================================== */}
         <div className="text-center pointer-events-auto space-y-1 sm:space-y-1.5 px-1">
-          <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-[0.2em] sm:tracking-[0.28em] text-purple-300/85">
-            <Sparkles size={13} className="text-purple-400 shrink-0" />
+          <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-[0.2em] sm:tracking-[0.28em] text-black">
+            <Sparkles size={13} className="text-black shrink-0" />
             <span>The Constellation of Knowledge</span>
           </div>
-          <h2 className="font-serif text-[clamp(1.25rem,3.2vw,2.5rem)] text-white font-light tracking-wide uppercase leading-tight">
+          <h2 className="font-serif text-[clamp(1.25rem,3.2vw,2.5rem)] text-black font-light tracking-wide uppercase leading-tight">
             THE TECHNOLOGIES BEHIND THE VISION
           </h2>
         </div>

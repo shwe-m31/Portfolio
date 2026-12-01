@@ -10,7 +10,7 @@ export function SkillCard({ skill, onSelect }: SkillCardProps) {
   // Respect official technology naming as displayed in reference design (e.g. C / C++, SQL)
   const displayName =
     skill.id === 'c-lang'
-      ? 'C / C++'
+      ? 'C'
       : skill.id === 'mysql-lang'
       ? 'SQL'
       : skill.name;

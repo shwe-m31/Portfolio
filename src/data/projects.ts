@@ -30,7 +30,7 @@ export const PROJECTS: ProjectItem[] = [
       'Secure stateless authentication using JWT and role-based access control with Spring Security',
       'High-throughput relational data modeling using optimized MySQL queries'
     ],
-    githubUrl: 'https://github.com/shwetham3101', // placeholder until actual repo URL is supplied
+    githubUrl: 'https://sems-frontend-4n7n.onrender.com/', // placeholder until actual repo URL is supplied
     badge: 'Enterprise Architecture',
     themeColor: '#10b981', // emerald green
     category: 'Full Stack & Enterprise Cloud',
@@ -55,7 +55,7 @@ export const PROJECTS: ProjectItem[] = [
       'Robust 3-layer Controller-Service-Repository architecture with Spring Data JPA',
       'Automated scheduled cron simulation generating dynamic manufacturing events for continuous testing'
     ],
-    githubUrl: 'https://github.com/shwetham3101', // placeholder until actual repo URL is supplied
+    githubUrl: 'https://github.com/shwe-m31/Mattress_production', // placeholder until actual repo URL is supplied
     badge: 'Industrial Automation',
     themeColor: '#14b8a6', // teal / emerald
     category: 'Real-Time Systems & Analytics',
@@ -80,7 +80,7 @@ export const PROJECTS: ProjectItem[] = [
       'Responsive user interface built with clean vanilla web standards and expressive interactions',
       'Secure backend REST endpoints powered by Node.js and Express'
     ],
-    githubUrl: 'https://github.com/shwetham3101', // placeholder until actual repo URL is supplied
+    githubUrl: 'https://github.com/shwe-m31/leave_app', // placeholder until actual repo URL is supplied
     badge: 'Workflow Engineering',
     themeColor: '#059669', // deep green
     category: 'Web Applications & Backend',

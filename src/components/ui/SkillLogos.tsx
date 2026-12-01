@@ -187,19 +187,7 @@ export function SkillLogo({ skillId, className = "w-7 h-7 sm:w-8 sm:h-8" }: Skil
     // -------------------------------------------------------------
     // Express.js (Minimalist 'ex' mark)
     // -------------------------------------------------------------
-    case 'express':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-          <circle cx="16" cy="16" r="13" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
-          <path
-            d="M10 16h4.5a2.2 2.2 0 00-4.4 0 2.2 2.2 0 004.4 0M17.5 13.5l4 6M21.5 13.5l-4 6"
-            stroke="#e2e8f0"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
+    
 
     // -------------------------------------------------------------
     // Git (Official Orange Branching Diamond)
