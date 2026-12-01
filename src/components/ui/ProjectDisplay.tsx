@@ -8,18 +8,51 @@ interface ProjectDisplayProps {
   isActive?: boolean;
 }
 
-export function ProjectDisplay({ project, index }: ProjectDisplayProps) {
+export function ProjectDisplay({ project, index, isActive }: ProjectDisplayProps) {
   // Mobile / small-tablet expandable state (collapsed by default)
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isDesktopScrollable, setIsDesktopScrollable] = useState(false);
+  const [isMobileScrollable, setIsMobileScrollable] = useState(false);
+  const desktopCardRef = useRef<HTMLDivElement>(null);
   const mobileCardRef = useRef<HTMLDivElement>(null);
 
-  // Reset to collapsed when active project switches
+  // Reset to collapsed and scroll positions when active project switches
   useEffect(() => {
     setIsExpanded(false);
     if (mobileCardRef.current) {
       mobileCardRef.current.scrollTop = 0;
     }
-  }, [project.id]);
+    if (desktopCardRef.current) {
+      desktopCardRef.current.scrollTop = 0;
+    }
+  }, [project.id, isActive]);
+
+  // Detect whether internal containers overflow so Lenis only yields when scrolling inside an overflowing card
+  useEffect(() => {
+    const checkOverflow = () => {
+      if (desktopCardRef.current) {
+        setIsDesktopScrollable(
+          desktopCardRef.current.scrollHeight > desktopCardRef.current.clientHeight + 2
+        );
+      }
+      if (mobileCardRef.current) {
+        setIsMobileScrollable(
+          mobileCardRef.current.scrollHeight > mobileCardRef.current.clientHeight + 2
+        );
+      }
+    };
+
+    checkOverflow();
+    const observer = new ResizeObserver(checkOverflow);
+    if (desktopCardRef.current) observer.observe(desktopCardRef.current);
+    if (mobileCardRef.current) observer.observe(mobileCardRef.current);
+    window.addEventListener('resize', checkOverflow);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', checkOverflow);
+    };
+  }, [isExpanded, project.id]);
 
   const handleToggleExpand = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -33,13 +66,23 @@ export function ProjectDisplay({ project, index }: ProjectDisplayProps) {
   };
 
   return (
-    <div className="relative w-full max-w-5xl mx-auto glass-panel-subtle rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 lg:p-7 border border-emerald-500/25 shadow-[0_0_50px_rgba(16,185,129,0.15)] pointer-events-auto">
+    <div className="relative w-full max-w-5xl lg:max-w-6xl mx-auto glass-panel-subtle rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 border border-emerald-500/25 shadow-[0_0_50px_rgba(16,185,129,0.15)] pointer-events-auto">
       
       {/* ==============================================================
           1. DESKTOP & TABLET VIEW (screens >= md)
-          Preserved original cinematic two-column layout
+          Preserved original cinematic two-column layout with viewport-fit scrolling
          ============================================================== */}
-      <div className="hidden md:block md:max-h-[calc(100dvh-13rem)] md:overflow-y-auto lg:max-h-none lg:overflow-visible pr-0.5">
+      <div
+        ref={desktopCardRef}
+        data-lenis-prevent={isDesktopScrollable ? true : undefined}
+        className="hidden md:block md:max-h-[calc(100dvh-19.25rem)] overflow-y-auto overscroll-contain pr-1.5"
+        style={{
+          scrollbarWidth: 'thin',
+          scrollbarColor: 'rgba(16,185,129,0.35) rgba(15,23,42,0.5)',
+          WebkitOverflowScrolling: 'touch',
+          touchAction: 'pan-y',
+        }}
+      >
         {/* Top Banner: Category, Period & Badge */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-emerald-500/15 mb-5">
           <div className="flex items-center gap-2.5">
@@ -154,7 +197,8 @@ export function ProjectDisplay({ project, index }: ProjectDisplayProps) {
          ============================================================== */}
       <div
         ref={mobileCardRef}
-        className="block md:hidden max-h-[calc(100dvh-13.25rem)] overflow-y-auto overscroll-contain pr-0.5"
+        data-lenis-prevent={isMobileScrollable ? true : undefined}
+        className="block md:hidden max-h-[calc(100dvh-14.75rem)] overflow-y-auto overscroll-contain pr-0.5"
         style={{
           scrollbarWidth: 'thin',
           scrollbarColor: 'rgba(16,185,129,0.35) rgba(15,23,42,0.5)',

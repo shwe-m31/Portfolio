@@ -355,7 +355,63 @@ export function SkillsSection({
       {/* ==============================================================
           SELECTED SKILL DETAIL MODAL (Preserved behavior & styling)
          ============================================================== */}
-      
+      {selectedSkill && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md pointer-events-auto transition-all animate-fadeIn">
+          <div
+            className="relative w-full max-w-md rounded-3xl p-6 sm:p-8 bg-slate-950/95 border border-purple-500/30 shadow-[0_0_50px_rgba(168,85,247,0.25)] space-y-5"
+            style={{ borderColor: `${selectedSkill.color}40` }}
+          >
+            {/* Close Button */}
+            <button
+              onClick={onCloseSkill}
+              aria-label="Close skill modal"
+              className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition cursor-pointer"
+            >
+              <X size={18} />
+            </button>
+
+            {/* Modal Header */}
+            <div className="flex items-center gap-4">
+              <div
+                className="w-16 h-16 rounded-2xl flex items-center justify-center bg-black/60 shadow-inner"
+                style={{
+                  border: `2px solid ${selectedSkill.color}80`,
+                  boxShadow: `0 0 20px ${selectedSkill.color}30`,
+                }}
+              >
+                <SkillLogo
+                  skillId={selectedSkill.id}
+                  className="w-8 h-8 object-contain"
+                />
+              </div>
+              <div>
+                <span
+                  className="text-[10px] font-mono tracking-widest uppercase block"
+                  style={{ color: selectedSkill.color }}
+                >
+                  {selectedSkill.category} Constellation
+                </span>
+                <h3 className="font-serif text-2xl font-light text-white tracking-wide">
+                  {selectedSkill.name}
+                </h3>
+              </div>
+            </div>
+
+            
+
+            {/* Modal Actions */}
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={onCloseSkill}
+                className="px-5 py-2 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-sans uppercase tracking-wider transition shadow-[0_0_15px_rgba(168,85,247,0.4)] cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

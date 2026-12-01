@@ -108,7 +108,7 @@ export function ProjectsSection({ progress }: ProjectsSectionProps) {
   return (
     <div
       style={{ opacity }}
-      className="fixed inset-0 pointer-events-none z-10 flex flex-col justify-between pt-[4.75rem] sm:pt-20 md:pt-24 pb-3 sm:pb-5 md:pb-6 px-2.5 sm:px-4 md:px-6 lg:px-8 transition-opacity duration-300 overflow-x-hidden"
+      className="fixed inset-0 pointer-events-none z-10 flex flex-col justify-between pt-[4.75rem] sm:pt-20 md:pt-24 pb-6 sm:pb-8 md:pb-10 px-2.5 sm:px-4 md:px-6 lg:px-8 transition-opacity duration-300 overflow-x-hidden"
     >
       {/* Top Header: Chapter Heading & Project Selector Tabs */}
       <div className="w-full max-w-4xl mx-auto text-center pointer-events-auto px-1 sm:px-2 space-y-1.5 sm:space-y-2 shrink-0">
@@ -145,7 +145,7 @@ export function ProjectsSection({ progress }: ProjectsSectionProps) {
 
       {/* Center: Horizontal Project Carousel */}
       <div
-        className="my-auto pointer-events-auto w-full max-w-5xl mx-auto relative px-0.5 sm:px-8 lg:px-10 pt-2 sm:pt-3"
+        className="my-auto pointer-events-auto w-full max-w-5xl lg:max-w-6xl mx-auto relative px-0.5 sm:px-8 lg:px-10 pt-2 sm:pt-3 min-h-0"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}

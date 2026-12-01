@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ACHIEVEMENTS, CERTIFICATIONS } from '../../data/achievements';
 import { EDUCATION_LIST } from '../../data/education';
 import { Trophy, Award, GraduationCap, Calendar, MapPin, Sparkles } from 'lucide-react';
@@ -9,6 +9,8 @@ interface AchievementsSectionProps {
 
 export function AchievementsSection({ progress }: AchievementsSectionProps) {
   const [activeTab, setActiveTab] = useState<'achievements' | 'certifications' | 'education'>('achievements');
+  const [isScrollable, setIsScrollable] = useState(false);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   // Active in scroll progress 0.76 - 0.865 (strictly before Chapter V begins at 0.865)
   const calcOpacity = () => {
@@ -19,15 +21,38 @@ export function AchievementsSection({ progress }: AchievementsSectionProps) {
   };
 
   const opacity = calcOpacity();
-  if (opacity <= 0.01) return null;
+  const isVisible = opacity > 0.01;
+
+  // Detect overflow so Lenis yields wheel scrolling only when the active tab overflows
+  useEffect(() => {
+    if (!isVisible) return;
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    const checkOverflow = () => {
+      setIsScrollable(el.scrollHeight > el.clientHeight + 2);
+    };
+
+    checkOverflow();
+    const observer = new ResizeObserver(checkOverflow);
+    observer.observe(el);
+    window.addEventListener('resize', checkOverflow);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', checkOverflow);
+    };
+  }, [activeTab, isVisible]);
+
+  if (!isVisible) return null;
 
   return (
     <div
       style={{ opacity }}
-      className="fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center pt-[4.5rem] sm:pt-20 pb-3 px-3 sm:px-5 md:px-6 transition-opacity duration-300"
+      className="fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center pt-[4.5rem] sm:pt-20 pb-6 sm:pb-8 md:pb-10 px-3 sm:px-5 md:px-6 transition-opacity duration-300"
     >
       {/* Lifted unified container ensuring cards are never pushed offscreen */}
-      <div className="w-full max-w-5xl flex flex-col items-center gap-2.5 sm:gap-3.5 my-auto pointer-events-auto">
+      <div className="w-full max-w-5xl flex flex-col items-center gap-2.5 sm:gap-3.5 my-auto min-h-0 max-h-full pointer-events-auto">
         
         {/* Top Header: Chapter Heading & Category Filter Tabs */}
         <div className="text-center space-y-1.5 sm:space-y-2 px-1">
@@ -75,16 +100,19 @@ export function AchievementsSection({ progress }: AchievementsSectionProps) {
 
         {/* Main Content Area: Lifted and bounded with internal scrolling for short viewports */}
         <div
-          className="w-full max-h-[58vh] xs:max-h-[62vh] sm:max-h-[66vh] md:max-h-[70vh] overflow-y-auto pr-1 sm:pr-2 scroll-smooth"
+          ref={scrollContainerRef}
+          data-lenis-prevent={isScrollable ? true : undefined}
+          className="w-full min-h-0 max-h-[calc(100dvh-16.5rem)] sm:max-h-[calc(100dvh-17.5rem)] md:max-h-[calc(100dvh-18rem)] overflow-y-auto overscroll-contain pr-1 sm:pr-2 scroll-smooth"
           style={{
             scrollbarWidth: 'thin',
             scrollbarColor: 'rgba(244,63,94,0.35) rgba(15,23,42,0.6)',
             WebkitOverflowScrolling: 'touch',
+            touchAction: 'pan-y',
           }}
         >
           {/* TAB 1: ACHIEVEMENTS (Hackathons & Honors) */}
           {activeTab === 'achievements' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-5 pb-2">
               {ACHIEVEMENTS.map((ach) => (
                 <div
                   key={ach.id}
@@ -121,7 +149,7 @@ export function AchievementsSection({ progress }: AchievementsSectionProps) {
 
           {/* TAB 2: CERTIFICATIONS */}
           {activeTab === 'certifications' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-5 pb-8 sm:pb-10">
               {CERTIFICATIONS.map((cert) => (
                 <div
                   key={cert.id}
