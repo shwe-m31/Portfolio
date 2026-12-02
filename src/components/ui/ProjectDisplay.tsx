@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { ProjectItem } from '../../data/projects';
+import { useBoundaryScrollHandoff } from '../../hooks/useBoundaryScrollHandoff';
 import { Github, CheckCircle2, Layers, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface ProjectDisplayProps {
@@ -54,6 +55,9 @@ export function ProjectDisplay({ project, index, isActive }: ProjectDisplayProps
     };
   }, [isExpanded, project.id]);
 
+  useBoundaryScrollHandoff(desktopCardRef, isDesktopScrollable);
+  useBoundaryScrollHandoff(mobileCardRef, isMobileScrollable);
+
   const handleToggleExpand = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsExpanded((prev) => {
@@ -74,8 +78,9 @@ export function ProjectDisplay({ project, index, isActive }: ProjectDisplayProps
          ============================================================== */}
       <div
         ref={desktopCardRef}
-        data-lenis-prevent={isDesktopScrollable ? true : undefined}
-        className="hidden md:block md:max-h-[calc(100dvh-19.25rem)] overflow-y-auto overscroll-contain pr-1.5"
+        className={`hidden md:block md:max-h-[calc(100dvh-19.25rem)] ${
+          isDesktopScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
+        } pr-1.5`}
         style={{
           scrollbarWidth: 'thin',
           scrollbarColor: 'rgba(16,185,129,0.35) rgba(15,23,42,0.5)',
@@ -197,8 +202,9 @@ export function ProjectDisplay({ project, index, isActive }: ProjectDisplayProps
          ============================================================== */}
       <div
         ref={mobileCardRef}
-        data-lenis-prevent={isMobileScrollable ? true : undefined}
-        className="block md:hidden max-h-[calc(100dvh-14.75rem)] overflow-y-auto overscroll-contain pr-0.5"
+        className={`block md:hidden max-h-[calc(100dvh-14.75rem)] ${
+          isMobileScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
+        } pr-0.5`}
         style={{
           scrollbarWidth: 'thin',
           scrollbarColor: 'rgba(16,185,129,0.35) rgba(15,23,42,0.5)',

@@ -1,11 +1,16 @@
-import { Sparkles, GraduationCap, Calendar, ArrowDown } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Sparkles, GraduationCap, Calendar } from 'lucide-react';
 import { EDUCATION_LIST } from '../../data/education';
+import { useBoundaryScrollHandoff } from '../../hooks/useBoundaryScrollHandoff';
 
 interface SunriseSectionProps {
   progress: number;
 }
 
 export function SunriseSection({ progress }: SunriseSectionProps) {
+  const [isScrollable, setIsScrollable] = useState(false);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
   // Active in scroll progress 0.865 - 0.935 (The Golden Dawn / Narrative Climax)
   const calcOpacity = () => {
     if (progress < 0.865 || progress > 0.935) return 0;
@@ -15,7 +20,31 @@ export function SunriseSection({ progress }: SunriseSectionProps) {
   };
 
   const opacity = calcOpacity();
-  if (opacity <= 0.01) return null;
+  const isVisible = opacity > 0.01;
+
+  useEffect(() => {
+    if (!isVisible) return;
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    const checkOverflow = () => {
+      setIsScrollable(el.scrollHeight > el.clientHeight + 2);
+    };
+
+    checkOverflow();
+    const observer = new ResizeObserver(checkOverflow);
+    observer.observe(el);
+    window.addEventListener('resize', checkOverflow);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', checkOverflow);
+    };
+  }, [isVisible]);
+
+  useBoundaryScrollHandoff(scrollContainerRef, isVisible && isScrollable);
+
+  if (!isVisible) return null;
 
   return (
     <div
@@ -39,7 +68,10 @@ export function SunriseSection({ progress }: SunriseSectionProps) {
 
           {/* Internally Scrollable Education & Reflections Content Area */}
           <div
-            className="overflow-y-auto p-4 sm:p-6 md:p-7 space-y-4 sm:space-y-5 scroll-smooth overscroll-contain pr-2"
+            ref={scrollContainerRef}
+            className={`${
+              isScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
+            } p-4 sm:p-6 md:p-7 space-y-4 sm:space-y-5 pr-2`}
             style={{
               scrollbarWidth: 'thin',
               scrollbarColor: 'rgba(245,158,11,0.35) rgba(15,23,42,0.6)',

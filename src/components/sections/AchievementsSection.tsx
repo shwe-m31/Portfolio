@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { ACHIEVEMENTS, CERTIFICATIONS } from '../../data/achievements';
 import { EDUCATION_LIST } from '../../data/education';
+import { useBoundaryScrollHandoff } from '../../hooks/useBoundaryScrollHandoff';
 import { Trophy, Award, GraduationCap, Calendar, MapPin, Sparkles, ExternalLink } from 'lucide-react';
 
 interface AchievementsSectionProps {
@@ -43,6 +44,8 @@ export function AchievementsSection({ progress }: AchievementsSectionProps) {
       window.removeEventListener('resize', checkOverflow);
     };
   }, [activeTab, isVisible]);
+
+  useBoundaryScrollHandoff(scrollContainerRef, isVisible && isScrollable);
 
   if (!isVisible) return null;
 
@@ -101,8 +104,9 @@ export function AchievementsSection({ progress }: AchievementsSectionProps) {
         {/* Main Content Area: Lifted and bounded with internal scrolling for short viewports */}
         <div
           ref={scrollContainerRef}
-          data-lenis-prevent={isScrollable ? true : undefined}
-          className="w-full min-h-0 max-h-[calc(100dvh-16.5rem)] sm:max-h-[calc(100dvh-17.5rem)] md:max-h-[calc(100dvh-18rem)] overflow-y-auto overscroll-contain pr-1 sm:pr-2 scroll-smooth"
+          className={`w-full min-h-0 max-h-[calc(100dvh-16.5rem)] sm:max-h-[calc(100dvh-17.5rem)] md:max-h-[calc(100dvh-18rem)] ${
+            isScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
+          } pr-1 sm:pr-2`}
           style={{
             scrollbarWidth: 'thin',
             scrollbarColor: 'rgba(244,63,94,0.35) rgba(15,23,42,0.6)',

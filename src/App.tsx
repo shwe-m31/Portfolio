@@ -26,12 +26,12 @@ export function App() {
     if (isReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.4,
+      duration: 0.95,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.85,
+      wheelMultiplier: 1.2,
     });
 
     lenisRef.current = lenis;
@@ -118,8 +118,8 @@ export function App() {
         <ContactSection progress={progress} />
       </main>
 
-      {/* Virtual Scroll Height Runway (1000vh provides smooth cinematic journey pacing) */}
-      <div className="relative w-full h-[1000vh] pointer-events-none" aria-hidden="true" />
+      {/* Virtual Scroll Height Runway (560vh provides responsive, smooth chapter pacing) */}
+      <div className="relative w-full h-[560vh] pointer-events-none" aria-hidden="true" />
     </div>
   );
 }
