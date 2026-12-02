@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { SKILL_CATEGORIES, SkillItem, SkillCategoryGroup } from '../../data/skills';
+import { useBoundaryScrollHandoff } from '../../hooks/useBoundaryScrollHandoff';
 import { X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { SkillCard } from '../ui/SkillCard';
 import { SkillLogo } from '../ui/SkillLogos';
@@ -151,7 +152,9 @@ export function SkillsSection({
 }: SkillsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [activePanelIndex, setActivePanelIndex] = useState<number>(0);
+  const [isScrollable, setIsScrollable] = useState(false);
   const panelsScrollRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   // Active in scroll progress 0.35 - 0.52
   const calcOpacity = () => {
@@ -162,6 +165,32 @@ export function SkillsSection({
   };
 
   const opacity = calcOpacity();
+  const isVisible = opacity > 0.01;
+
+  useEffect(() => {
+    if (!isVisible) return;
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    const checkOverflow = () => {
+      setIsScrollable(el.scrollHeight > el.clientHeight + 2);
+    };
+
+    checkOverflow();
+    const observer = new ResizeObserver(checkOverflow);
+    observer.observe(el);
+    if (el.firstElementChild) {
+      observer.observe(el.firstElementChild);
+    }
+    window.addEventListener('resize', checkOverflow);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', checkOverflow);
+    };
+  }, [isVisible, activeCategory]);
+
+  useBoundaryScrollHandoff(scrollContainerRef, isVisible && isScrollable);
 
   const filteredCategories: SkillCategoryGroup[] =
     activeCategory === 'All'
@@ -220,12 +249,15 @@ export function SkillsSection({
     }
   };
 
-  if (opacity <= 0.01) return null;
+  if (!isVisible) return null;
 
   return (
     <div
+      ref={scrollContainerRef}
       style={{ opacity }}
-      className="fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center pt-[4.5rem] sm:pt-20 pb-3 px-2.5 sm:px-4 md:px-6 transition-opacity duration-300 overflow-y-auto"
+      className={`fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center pt-[4.5rem] sm:pt-20 pb-3 px-2.5 sm:px-4 md:px-6 transition-opacity duration-300 ${
+        isScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
+      }`}
     >
       {/* Unified container eliminating excessive vertical gap between filters and containers */}
       <div className="w-full max-w-6xl flex flex-col items-center gap-2 sm:gap-3 my-auto">
