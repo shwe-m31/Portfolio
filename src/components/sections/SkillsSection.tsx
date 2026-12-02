@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { SKILL_CATEGORIES, SkillItem, SkillCategoryGroup } from '../../data/skills';
-import { useBoundaryScrollHandoff } from '../../hooks/useBoundaryScrollHandoff';
 import { X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { SkillCard } from '../ui/SkillCard';
 import { SkillLogo } from '../ui/SkillLogos';
@@ -107,13 +106,14 @@ function SkillCategorySquarePanel({
       <div className="relative flex-1 flex items-center justify-center overflow-hidden my-auto">
         <div
           ref={innerScrollRef}
-          className={`flex items-center gap-2 xs:gap-2.5 sm:gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory touch-pan-x py-1 px-1 scrollbar-none w-full ${
+          className={`flex items-center gap-2 xs:gap-2.5 sm:gap-3 overflow-x-auto overflow-y-hidden scroll-smooth snap-x snap-mandatory py-1 px-1 scrollbar-none w-full ${
             columns.length <= 2 ? 'justify-center' : 'justify-start'
           }`}
           style={{
             scrollbarWidth: 'none',
             msOverflowStyle: 'none',
             WebkitOverflowScrolling: 'touch',
+            touchAction: 'pan-x pan-y',
           }}
         >
           {columns.map((col, idx) => (
@@ -152,9 +152,7 @@ export function SkillsSection({
 }: SkillsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [activePanelIndex, setActivePanelIndex] = useState<number>(0);
-  const [isScrollable, setIsScrollable] = useState(false);
   const panelsScrollRef = useRef<HTMLDivElement>(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   // Active in scroll progress 0.35 - 0.52
   const calcOpacity = () => {
@@ -165,32 +163,6 @@ export function SkillsSection({
   };
 
   const opacity = calcOpacity();
-  const isVisible = opacity > 0.01;
-
-  useEffect(() => {
-    if (!isVisible) return;
-    const el = scrollContainerRef.current;
-    if (!el) return;
-
-    const checkOverflow = () => {
-      setIsScrollable(el.scrollHeight > el.clientHeight + 2);
-    };
-
-    checkOverflow();
-    const observer = new ResizeObserver(checkOverflow);
-    observer.observe(el);
-    if (el.firstElementChild) {
-      observer.observe(el.firstElementChild);
-    }
-    window.addEventListener('resize', checkOverflow);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', checkOverflow);
-    };
-  }, [isVisible, activeCategory]);
-
-  useBoundaryScrollHandoff(scrollContainerRef, isVisible && isScrollable);
 
   const filteredCategories: SkillCategoryGroup[] =
     activeCategory === 'All'
@@ -249,15 +221,12 @@ export function SkillsSection({
     }
   };
 
-  if (!isVisible) return null;
+  if (opacity <= 0.01) return null;
 
   return (
     <div
-      ref={scrollContainerRef}
       style={{ opacity }}
-      className={`fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center pt-[4.5rem] sm:pt-20 pb-3 px-2.5 sm:px-4 md:px-6 transition-opacity duration-300 ${
-        isScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
-      }`}
+      className="fixed inset-0 pointer-events-none z-10 flex flex-col items-center justify-center pt-[4.5rem] sm:pt-20 pb-3 px-2.5 sm:px-4 md:px-6 transition-opacity duration-300 overflow-hidden"
     >
       {/* Unified container eliminating excessive vertical gap between filters and containers */}
       <div className="w-full max-w-6xl flex flex-col items-center gap-2 sm:gap-3 my-auto">
@@ -318,13 +287,14 @@ export function SkillsSection({
           <div
             ref={panelsScrollRef}
             onScroll={handlePanelsScroll}
-            className={`flex overflow-x-auto snap-x snap-mandatory scroll-smooth touch-pan-x gap-3.5 sm:gap-4 md:gap-5 pb-1 pt-0.5 px-3 scrollbar-none w-full ${
+            className={`flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth gap-3.5 sm:gap-4 md:gap-5 pb-1 pt-0.5 px-3 scrollbar-none w-full ${
               filteredCategories.length === 1 ? 'justify-center' : ''
             }`}
             style={{
               scrollbarWidth: 'none',
               msOverflowStyle: 'none',
               WebkitOverflowScrolling: 'touch',
+              touchAction: 'pan-x pan-y',
             }}
           >
             {filteredCategories.map((category) => (
