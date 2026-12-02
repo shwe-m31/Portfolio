@@ -1,11 +1,39 @@
-import React from 'react';
-
 interface SkillLogoProps {
   skillId: string;
   className?: string;
 }
 
+const SKILL_IMAGE_MAP: Record<string, { src: string; alt: string }> = {
+  java: { src: '/assets/images/skills/java.png', alt: 'Java' },
+  'c-lang': { src: '/assets/images/skills/c.png', alt: 'C Language' },
+  javascript: { src: '/assets/images/skills/js.png', alt: 'JavaScript' },
+  'js-fe': { src: '/assets/images/skills/js.png', alt: 'JavaScript' },
+  vite: { src: '/assets/images/skills/image.png', alt: 'Vite' },
+  springboot: { src: '/assets/images/skills/springboot.png', alt: 'Spring Boot' },
+  'my-sql': { src: '/assets/images/skills/mysql.png', alt: 'MySQL' },
+  'rest-api': { src: '/assets/images/skills/rest.png', alt: 'REST APIs' },
+  vercel: { src: '/assets/images/skills/vercel.png', alt: 'Vercel' },
+  render: { src: '/assets/images/skills/render.png', alt: 'Render' },
+  aiven: { src: '/assets/images/skills/aiven.png', alt: 'Aiven' },
+  docker: { src: '/assets/images/skills/docker.png', alt: 'Docker' },
+  dsa: { src: '/assets/images/skills/dsa.png', alt: 'Data Structures & Algorithms (DSA)' },
+  oop: { src: '/assets/images/skills/java.png', alt: 'Object-Oriented Programming (OOP)' },
+  cn: { src: '/assets/images/skills/cn.png', alt: 'Computer Networks' }
+};
+
 export function SkillLogo({ skillId, className = "w-7 h-7 sm:w-8 sm:h-8" }: SkillLogoProps) {
+  const mappedImage = SKILL_IMAGE_MAP[skillId];
+  if (mappedImage) {
+    return (
+      <img
+        src={mappedImage.src}
+        alt={mappedImage.alt}
+        className={`${className} max-w-full max-h-full object-contain select-none pointer-events-none`}
+        loading="lazy"
+      />
+    );
+  }
+
   switch (skillId) {
     // -------------------------------------------------------------
     // Java (Classic Coffee Cup with Steam - inspired by Ref Image 2)

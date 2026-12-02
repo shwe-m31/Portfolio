@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { ACHIEVEMENTS, CERTIFICATIONS } from '../../data/achievements';
 import { EDUCATION_LIST } from '../../data/education';
-import { Trophy, Award, GraduationCap, Calendar, MapPin, Sparkles } from 'lucide-react';
+import { Trophy, Award, GraduationCap, Calendar, MapPin, Sparkles, ExternalLink } from 'lucide-react';
 
 interface AchievementsSectionProps {
   progress: number;
@@ -142,6 +142,21 @@ export function AchievementsSection({ progress }: AchievementsSectionProps) {
                       {ach.description}
                     </p>
                   </div>
+
+                  {ach.url && (
+                    <div className="pt-3 mt-3 border-t border-rose-500/15 flex justify-end">
+                      <a
+                        href={ach.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${ach.title}`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-600 border border-rose-500/35 hover:border-rose-400 text-xs sm:text-[13px] font-sans font-medium tracking-wider text-rose-200 hover:text-white transition-all duration-300 shadow-[0_0_12px_rgba(244,63,94,0.2)] cursor-pointer"
+                      >
+                        <span>View</span>
+                        <ExternalLink size={13} className="shrink-0" />
+                      </a>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -150,9 +165,9 @@ export function AchievementsSection({ progress }: AchievementsSectionProps) {
           {/* TAB 2: CERTIFICATIONS */}
           {activeTab === 'certifications' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-5 pb-8 sm:pb-10">
-              {CERTIFICATIONS.map((cert) => (
+              {CERTIFICATIONS.map((cert, idx) => (
                 <div
-                  key={cert.id}
+                  key={`${cert.id}-${idx}`}
                   className="glass-panel-subtle bg-slate-950/85 rounded-2xl sm:rounded-3xl p-4 sm:p-5 md:p-6 border border-rose-500/25 relative overflow-hidden group hover:border-rose-400 transition-all duration-300 backdrop-blur-md shadow-lg flex flex-col justify-between"
                 >
                   <div>
@@ -175,9 +190,24 @@ export function AchievementsSection({ progress }: AchievementsSectionProps) {
                     </div>
 
                     <p className="text-[13px] sm:text-[15px] text-slate-300 font-sans leading-relaxed">
-                      Rigorous industry credential validating core programming proficiency, modern architecture standards, and continuous technical mastery.
+                      {cert.description}
                     </p>
                   </div>
+
+                  {cert.url && (
+                    <div className="pt-3 mt-3 border-t border-purple-500/15 flex justify-end">
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${cert.title} certificate`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-500/15 hover:bg-purple-600 border border-purple-500/35 hover:border-purple-400 text-xs sm:text-[13px] font-sans font-medium tracking-wider text-purple-200 hover:text-white transition-all duration-300 shadow-[0_0_12px_rgba(168,85,247,0.2)] cursor-pointer"
+                      >
+                        <span>View</span>
+                        <ExternalLink size={13} className="shrink-0" />
+                      </a>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
